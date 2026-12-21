@@ -264,8 +264,14 @@ code, kbd { font-family: var(--font-mono); }
   gap: 48px;
 }
 
+.hero-copy, .hero-visual {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .status-pill {
-  display: inline-flex; align-items: center; gap: 9px;
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  max-width: 100%;
   padding: 7px 14px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--bg-elevated);
   backdrop-filter: blur(12px);
