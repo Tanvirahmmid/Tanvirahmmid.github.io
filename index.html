@@ -3,69 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tanvir Ahmmad (ELECTRO) — Software Engineer</title>
-  <meta name="description" content="Portfolio of Tanvir Ahmmad (ELECTRO) — Full-stack Software Engineer from Dhaka specializing in Java, Spring Boot, Angular, and Android/HyperOS engineering." />
-  <meta name="theme-color" content="#07090E" />
+  <title>Tanvir Ahmmad (ELECTRO) — Software Engineer &amp; HyperOS ROM Developer</title>
+  <meta name="description" content="Tanvir Ahmmad (ELECTRO) — Software Engineer at BRAC IT (BRAC MIS, Global One Source, BEP, CSAU) &amp; HyperOS Custom ROM / Android Developer (Launcher Mod, CMF-Health, Outflow, MikroTik Manager)." />
+  <meta name="theme-color" content="#05070c" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Tanvir Ahmmad (ELECTRO) — Software Engineer" />
-  <meta property="og:description" content="Full-stack Software Engineer crafting Spring Boot & Angular systems and Android/HyperOS mods." />
+  <meta property="og:title" content="Tanvir Ahmmad (ELECTRO) — Software Engineer &amp; HyperOS Dev" />
+  <meta property="og:description" content="Enterprise systems engineer at BRAC IT &amp; creator of HyperOS custom ROMs, Launcher Mods, CMF-Health, Outflow, and MikroTik Manager." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://avatars.githubusercontent.com/u/106543545?v=4" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090E'/%3E%3Cpath d='M16 20h32v7H35.5v21h-7V27H16z' fill='%23FF5C1A'/%3E%3Ccircle cx='48' cy='46' r='5' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070c'/%3E%3Cpath d='M16 19h32v7H35.5v22h-7V26H16z' fill='%23FF5C1A'/%3E%3Ccircle cx='49' cy='46' r='5' fill='%2338BDF8'/%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Scroll progress bar -->
+  <!-- Scroll progress rail -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ambient background -->
+  <!-- Interactive mesh canvas + ambient atmosphere -->
+  <canvas id="meshCanvas" class="mesh-canvas" aria-hidden="true"></canvas>
   <div class="ambient-bg" aria-hidden="true">
     <div class="grid-overlay"></div>
+    <div class="noise-overlay"></div>
     <div class="orb orb-orange"></div>
     <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
     <div class="cursor-spotlight" id="cursorSpotlight"></div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Floating Glass Navbar -->
   <header class="navbar" id="navbar">
     <div class="nav-inner">
       <a href="#top" class="brand" aria-label="Tanvir Ahmmad Home">
-        <span class="brand-mark">T</span>
+        <span class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 6h14M12 6v13"/></svg>
+        </span>
         <span class="brand-text">
           <strong>Tanvir</strong>
-          <span class="brand-slash">//</span>
+          <span class="brand-slash">::</span>
           <span class="brand-alias">ELECTRO</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
+        <a href="#enterprise">BRAC IT</a>
+        <a href="#lab">ROM &amp; Apps</a>
+        <a href="#projects">Archive</a>
         <a href="#stack">Stack</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
+        <a href="#journey">Timeline</a>
       </nav>
 
       <div class="nav-actions">
         <button class="cmd-trigger" id="cmdTrigger" type="button" title="Open Command Palette (Ctrl+K)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span>Jump</span>
-          <kbd>Ctrl K</kbd>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Command</span>
+          <kbd>⌘K</kbd>
         </button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg class="sun-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <a class="nav-cta" href="https://github.com/Tanvirahmmid" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
         </a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle menu">
@@ -74,141 +77,205 @@
       </div>
     </div>
     <div class="mobile-drawer" id="mobileDrawer">
-      <a href="#projects">Projects</a>
-      <a href="#stack">Stack</a>
-      <a href="#journey">Journey</a>
+      <a href="#enterprise">BRAC IT Enterprise</a>
+      <a href="#lab">ROM &amp; Android Lab</a>
+      <a href="#projects">Open-Source Archive</a>
+      <a href="#stack">Technical Stack</a>
+      <a href="#journey">Timeline</a>
       <a href="#contact">Contact</a>
-      <a href="https://github.com/Tanvirahmmid" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- HERO -->
     <section class="hero container">
       <div class="hero-copy reveal">
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span>Dhaka, Bangladesh · Software Engineer @ BRAC IT</span>
+          <span class="mono-sm">SYS.ONLINE</span>
+          <span class="divider"></span>
+          <span>Software Engineer @ BRAC IT · HyperOS ROM Dev</span>
         </div>
 
         <h1 class="hero-title">
-          Building sharp <span class="gradient-text">software</span> from backend to bare metal.
+          Engineering <span class="gradient-text">enterprise scale</span> by day.
+          <br />
+          Forging <span class="gradient-cyan">Android &amp; ROMs</span> by night.
         </h1>
 
         <div class="role-line" aria-live="polite">
-          <span class="prompt">$</span>
-          <span class="role-prefix">whoami →</span>
-          <span class="typewriter" id="typewriter">Full-Stack Software Engineer</span><span class="caret">|</span>
+          <span class="prompt">electro@kernel:~$</span>
+          <span class="typewriter" id="typewriter">Software Engineer @ BRAC IT</span><span class="caret">█</span>
         </div>
 
         <p class="hero-desc">
-          Hey, I'm <strong>Tanvir Ahmmad</strong> (known in the modding scene as <code>ELECTRO</code>). I engineer resilient full-stack systems with <strong>Java, Spring Boot &amp; Angular</strong>, and craft privacy-first <strong>Android companion apps &amp; HyperOS launcher mods</strong>.
+          I'm <strong>Tanvir Ahmmad</strong> — known in the Android modding community as <code>ELECTRO</code>. Professionally, I engineer mission-critical platforms at <strong>BRAC IT</strong> including <strong>BRAC MIS, Global One Source, BEP &amp; CSAU</strong>. Outside work, I build <strong>HyperOS custom ROMs, Launcher Mods, CMF-Health, Outflow, and MikroTik Manager</strong>.
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">
-            <span>Explore Projects</span>
+          <a href="#enterprise" class="btn btn-primary magnetic">
+            <span>View Enterprise Work</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-            <span>CMF-Health Live</span>
+          <a href="#lab" class="btn btn-secondary magnetic">
+            <span>Explore ROM &amp; Apps</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
           <button type="button" class="btn btn-ghost" id="heroCopyEmail">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
             <span>Copy Email</span>
           </button>
         </div>
 
-        <div class="hero-meta">
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            Dhaka, BD
-          </span>
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18 22 12 16 6M8 6 2 12 8 18"/></svg>
-            33 Public Repos
-          </span>
-          <span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            Shipping since 2022
-          </span>
+        <div class="dual-strip">
+          <div class="dual-badge">
+            <span class="dot-ind orange"></span>
+            <div>
+              <strong>Enterprise Track</strong>
+              <span>BRAC MIS · Global One Source · BEP · CSAU</span>
+            </div>
+          </div>
+          <div class="dual-badge">
+            <span class="dot-ind cyan"></span>
+            <div>
+              <strong>Systems &amp; Mobile Track</strong>
+              <span>HyperOS ROM · Launcher Mod · CMF-Health · Outflow · MikroTik</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Interactive Profile Terminal Card -->
+      <!-- Interactive Multi-Tab Terminal Card -->
       <div class="hero-visual reveal">
-        <div class="profile-card tilt-card" id="heroCard">
-          <div class="card-glow"></div>
-          <div class="terminal-bar">
-            <div class="dots">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+        <div class="animated-border-wrap">
+          <div class="profile-card tilt-card" id="heroCard">
+            <div class="terminal-bar">
+              <div class="dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="term-tabs" role="tablist" aria-label="Profile views">
+                <button class="term-tab active" data-tab="profile" role="tab" aria-selected="true">profile.ts</button>
+                <button class="term-tab" data-tab="brac" role="tab" aria-selected="false">brac-it.sys</button>
+                <button class="term-tab" data-tab="rom" role="tab" aria-selected="false">electro.rom</button>
+              </div>
+              <span class="live-chip">LIVE</span>
             </div>
-            <span class="terminal-title">tanvir@electro ~ profile.ts</span>
-            <span class="terminal-badge">LIVE</span>
-          </div>
 
-          <div class="profile-header">
-            <div class="avatar-wrap">
-              <img
-                src="https://avatars.githubusercontent.com/u/106543545?v=4"
-                alt="Tanvir Ahmmad GitHub Avatar"
-                class="avatar"
-                loading="eager"
-              />
-              <span class="avatar-status" title="Active Engineer"></span>
-            </div>
-            <div class="profile-id">
-              <h2>Tanvir Ahmmad</h2>
-              <p class="handle">@Tanvirahmmid · ELECTRO</p>
-              <div class="chip-row">
-                <span class="mini-chip orange">Java / Spring</span>
-                <span class="mini-chip cyan">Android Mods</span>
+            <div class="profile-header">
+              <div class="avatar-wrap">
+                <img src="https://avatars.githubusercontent.com/u/106543545?v=4" alt="Tanvir Ahmmad" class="avatar" />
+                <span class="avatar-ring"></span>
+                <span class="avatar-status" title="Online"></span>
+              </div>
+              <div class="profile-id">
+                <h2>Tanvir Ahmmad</h2>
+                <p class="handle">@Tanvirahmmid · ELECTRO</p>
+                <div class="chip-row">
+                  <span class="mini-chip orange">BRAC IT</span>
+                  <span class="mini-chip cyan">HyperOS Dev</span>
+                  <span class="mini-chip violet">Android</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="code-snippet">
-<pre><code><span class="tk-kw">const</span> <span class="tk-var">engineer</span> = {
+            <!-- Tab Panels -->
+            <div class="code-snippet">
+              <pre class="term-panel active" data-panel="profile"><code><span class="tk-kw">export const</span> <span class="tk-var">engineer</span> = {
   <span class="tk-key">name</span>: <span class="tk-str">"Tanvir Ahmmad"</span>,
   <span class="tk-key">alias</span>: <span class="tk-str">"ELECTRO"</span>,
-  <span class="tk-key">role</span>: <span class="tk-str">"Full-Stack Software Engineer"</span>,
-  <span class="tk-key">base</span>: <span class="tk-str">"Dhaka, Bangladesh"</span>,
-  <span class="tk-key">org</span>: <span class="tk-str">"Brac IT"</span>,
-  <span class="tk-key">focus</span>: [<span class="tk-str">"Spring Boot"</span>, <span class="tk-str">"Angular"</span>, <span class="tk-str">"HyperOS"</span>],
-  <span class="tk-key">flagship</span>: <span class="tk-str">"CMF-Health (100% Local)"</span>
+  <span class="tk-key">title</span>: <span class="tk-str">"Software Engineer"</span>,
+  <span class="tk-key">company</span>: <span class="tk-str">"BRAC IT Services Ltd."</span>,
+  <span class="tk-key">location</span>: <span class="tk-str">"Dhaka, Bangladesh"</span>,
+  <span class="tk-key">modes</span>: [<span class="tk-str">"Enterprise"</span>, <span class="tk-str">"Custom ROM"</span>, <span class="tk-str">"Android"</span>],
+  <span class="tk-key">uptime</span>: <span class="tk-str">"Since 2022 · 33+ public repos"</span>
 };</code></pre>
-          </div>
 
-          <div class="card-footer-metrics">
-            <div class="metric">
-              <span class="metric-value">33+</span>
-              <span class="metric-label">Repositories</span>
+              <pre class="term-panel" data-panel="brac"><code><span class="tk-cmt"># Production Systems @ BRAC IT</span>
+<span class="tk-var">ROLE</span>=<span class="tk-str">"Software Engineer"</span>
+<span class="tk-var">PLATFORMS</span>=(
+  <span class="tk-str">"BRAC MIS"</span>
+  <span class="tk-str">"BRAC Global One Source"</span>
+  <span class="tk-str">"BRAC BEP"</span>
+  <span class="tk-str">"BRAC CSAU"</span>
+)
+<span class="tk-var">STACK</span>=<span class="tk-str">"Java · Spring Boot · Angular · SQL"</span>
+<span class="tk-var">STATUS</span>=<span class="tk-ok">"IN_PRODUCTION"</span></code></pre>
+
+              <pre class="term-panel" data-panel="rom"><code><span class="tk-cmt"># ELECTRO Android &amp; Kernel Lab</span>
+<span class="tk-var">TARGET</span>=<span class="tk-str">"HyperOS 4 (Android 15/16)"</span>
+<span class="tk-var">BUILDS</span>=(
+  <span class="tk-str">"HyperOS Custom ROM"</span>
+  <span class="tk-str">"Luncher-Mod-OS4 (Rust/Flutter)"</span>
+  <span class="tk-str">"CMF-Health (Watch Pro 2 + AI)"</span>
+  <span class="tk-str">"Outflow"</span>
+  <span class="tk-str">"MikroTik Manager"</span>
+)
+<span class="tk-var">ROOT</span>=<span class="tk-ok">"Magisk | KernelSU | APatch"</span></code></pre>
             </div>
-            <div class="metric">
-              <span class="metric-value">4+ yrs</span>
-              <span class="metric-label">Building</span>
-            </div>
-            <div class="metric">
-              <span class="metric-value">0</span>
-              <span class="metric-label">Telemetry</span>
+
+            <div class="card-footer-metrics">
+              <div class="metric">
+                <span class="metric-value">4+</span>
+                <span class="metric-label">BRAC Platforms</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">5+</span>
+                <span class="metric-label">ROM &amp; Apps</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">33+</span>
+                <span class="metric-label">GitHub Repos</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Stats Strip -->
-    <section class="stats-strip container reveal" aria-label="Highlights">
+    <!-- Infinite Tech Ticker -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRAC MIS</span><span class="sep">✦</span>
+        <span>BRAC Global One Source</span><span class="sep">✦</span>
+        <span>BRAC BEP</span><span class="sep">✦</span>
+        <span>BRAC CSAU</span><span class="sep">✦</span>
+        <span>HyperOS 4 Custom ROM</span><span class="sep">✦</span>
+        <span>Launcher Mod</span><span class="sep">✦</span>
+        <span>CMF-Health</span><span class="sep">✦</span>
+        <span>Outflow</span><span class="sep">✦</span>
+        <span>MikroTik Manager</span><span class="sep">✦</span>
+        <span>Java &amp; Spring Boot</span><span class="sep">✦</span>
+        <span>Angular &amp; TypeScript</span><span class="sep">✦</span>
+        <span>Magisk / KernelSU</span><span class="sep">✦</span>
+        <span>PostgreSQL</span><span class="sep">✦</span>
+        <!-- repeat for seamless loop -->
+        <span>BRAC MIS</span><span class="sep">✦</span>
+        <span>BRAC Global One Source</span><span class="sep">✦</span>
+        <span>BRAC BEP</span><span class="sep">✦</span>
+        <span>BRAC CSAU</span><span class="sep">✦</span>
+        <span>HyperOS 4 Custom ROM</span><span class="sep">✦</span>
+        <span>Launcher Mod</span><span class="sep">✦</span>
+        <span>CMF-Health</span><span class="sep">✦</span>
+        <span>Outflow</span><span class="sep">✦</span>
+        <span>MikroTik Manager</span><span class="sep">✦</span>
+        <span>Java &amp; Spring Boot</span><span class="sep">✦</span>
+        <span>Angular &amp; TypeScript</span><span class="sep">✦</span>
+        <span>Magisk / KernelSU</span><span class="sep">✦</span>
+        <span>PostgreSQL</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <!-- Impact Metrics Band -->
+    <section class="stats-strip container reveal" aria-label="Key metrics">
       <div class="stat-item">
-        <span class="stat-num" data-target="33">0</span>
-        <span class="stat-label">Public GitHub Repositories</span>
+        <span class="stat-num" data-target="4" data-suffix="+">0</span>
+        <span class="stat-label">Enterprise BRAC Systems</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num" data-target="2022">0</span>
-        <span class="stat-label">GitHub Journey Started</span>
+        <span class="stat-num" data-target="33" data-suffix="+">0</span>
+        <span class="stat-label">Public GitHub Repositories</span>
       </div>
       <div class="stat-item">
         <span class="stat-num" data-target="900" data-suffix="+">0</span>
@@ -216,321 +283,361 @@
       </div>
       <div class="stat-item">
         <span class="stat-num" data-target="100" data-suffix="%">0</span>
-        <span class="stat-label">Local &amp; Private Architecture</span>
+        <span class="stat-label">Local-First Privacy Ethos</span>
       </div>
     </section>
 
-    <!-- Featured Projects -->
+    <!-- 01 / BRAC IT ENTERPRISE SYSTEMS -->
+    <section class="section container" id="enterprise">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">01 / Professional Engineering · BRAC IT</span>
+          <h2>Enterprise Systems at Scale</h2>
+          <p>As a Software Engineer at <strong>BRAC IT</strong>, I build and maintain high-impact organizational platforms powering operations, reporting, and education programs.</p>
+        </div>
+        <span class="section-tag">PRODUCTION TRACK</span>
+      </div>
+
+      <div class="enterprise-grid">
+        <article class="ent-card reveal" data-case="mis">
+          <div class="card-spotlight"></div>
+          <div class="ent-top">
+            <span class="ent-code">SYS-01</span>
+            <span class="badge badge-orange">Core Platform</span>
+          </div>
+          <h3>BRAC MIS</h3>
+          <p>Management Information System supporting structured organizational data workflows, operational tracking, reporting pipelines, and enterprise reliability.</p>
+          <div class="tech-list">
+            <span>Enterprise MIS</span>
+            <span>Full-Stack</span>
+            <span>Data Workflows</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="mis">Inspect overview <span>→</span></button>
+        </article>
+
+        <article class="ent-card reveal" data-case="gos">
+          <div class="card-spotlight"></div>
+          <div class="ent-top">
+            <span class="ent-code">SYS-02</span>
+            <span class="badge badge-cyan">Global Scale</span>
+          </div>
+          <h3>BRAC Global One Source</h3>
+          <p>Unified enterprise portal connecting cross-team operations into a single source of truth with consistent data access and scalable backend architecture.</p>
+          <div class="tech-list">
+            <span>Unified Portal</span>
+            <span>Backend APIs</span>
+            <span>Enterprise UX</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="gos">Inspect overview <span>→</span></button>
+        </article>
+
+        <article class="ent-card reveal" data-case="bep">
+          <div class="card-spotlight"></div>
+          <div class="ent-top">
+            <span class="ent-code">SYS-03</span>
+            <span class="badge badge-violet">Education</span>
+          </div>
+          <h3>BRAC BEP</h3>
+          <p>Software engineering contributions to BRAC Education Programme digital systems — empowering scalable program management and real-world impact.</p>
+          <div class="tech-list">
+            <span>Education Tech</span>
+            <span>Program Ops</span>
+            <span>Full-Stack</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="bep">Inspect overview <span>→</span></button>
+        </article>
+
+        <article class="ent-card reveal" data-case="csau">
+          <div class="card-spotlight"></div>
+          <div class="ent-top">
+            <span class="ent-code">SYS-04</span>
+            <span class="badge badge-slate">Enterprise</span>
+          </div>
+          <h3>BRAC CSAU</h3>
+          <p>Mission-aligned enterprise application development and maintenance focused on clean architecture, stability, and dependable user workflows.</p>
+          <div class="tech-list">
+            <span>Enterprise App</span>
+            <span>System Reliability</span>
+            <span>SQL / APIs</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="csau">Inspect overview <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 / ELECTRO HYPEROS ROM & ANDROID LAB -->
+    <section class="section container" id="lab">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">02 / Systems, ROM &amp; Android Lab · ELECTRO</span>
+          <h2>Built Beyond the Browser</h2>
+          <p>Custom HyperOS ROM development, system-level launcher mods, BLE wearable companion apps, and Android network utilities crafted from the ground up.</p>
+        </div>
+        <span class="section-tag cyan">ANDROID &amp; ROM LAB</span>
+      </div>
+
+      <div class="lab-bento">
+        <!-- Wide Featured 1: HyperOS Custom ROM -->
+        <article class="lab-card wide flagship reveal">
+          <div class="card-spotlight"></div>
+          <div class="lab-meta">
+            <div class="badge-group">
+              <span class="badge badge-orange">★ Flagship Lab</span>
+              <span class="badge badge-cyan">Android 15 / 16</span>
+              <span class="badge badge-slate">Magisk · KernelSU · APatch</span>
+            </div>
+            <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" class="ext-icon" aria-label="Luncher-Mod-OS4 GitHub">↗</a>
+          </div>
+          <h3>HyperOS Custom ROM &amp; Launcher Mod</h3>
+          <p>
+            End-to-end <strong>HyperOS custom ROM development</strong> paired with <strong>Luncher-Mod-OS4</strong> — a modernized Rust/Flutter system launcher mod (<code>com.miui.home</code>) featuring a redesigned <strong>Material You / Monet</strong> Settings app, native <code>libgui.so</code> spring animations, per-app icon overrides, and shape masking.
+          </p>
+          <div class="lab-highlights">
+            <div><strong>ROM Tuning</strong><span>Debloat, performance &amp; UI polish</span></div>
+            <div><strong>Monet Engine</strong><span>Dynamic Material You controls</span></div>
+            <div><strong>Native Motion</strong><span>Smooth <code>libgui.so</code> spring physics</span></div>
+          </div>
+          <div class="lab-foot">
+            <div class="tech-list">
+              <span>HyperOS 4</span>
+              <span>Rust / Flutter</span>
+              <span>Shell</span>
+              <span>Custom ROM</span>
+              <span>AGPL-3.0</span>
+            </div>
+            <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" class="card-cta">Explore Mod <span>→</span></a>
+          </div>
+        </article>
+
+        <!-- Wide Featured 2: CMF-Health -->
+        <article class="lab-card wide flagship-cyan reveal">
+          <div class="card-spotlight"></div>
+          <div class="lab-meta">
+            <div class="badge-group">
+              <span class="badge badge-cyan">★ Live Showcase</span>
+              <span class="badge badge-orange">100% Local</span>
+              <span class="badge badge-slate">Zero Telemetry</span>
+            </div>
+            <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" class="ext-icon" aria-label="CMF-Health Showcase">↗</a>
+          </div>
+          <h3>CMF-Health — Watch Pro 2 Companion</h3>
+          <p>
+            Privacy-first Android companion app for <strong>CMF Watch Pro 2</strong>. Delivers 24/7 vitals, sleep stages, SpO2, stress, workouts, <strong>3D GPS/GNSS route maps</strong>, <strong>900+ watch faces</strong>, and integrated <strong>Gemini AI health coaching</strong> — all stored 100% locally.
+          </p>
+          <div class="lab-highlights">
+            <div><strong>900+ Faces</strong><span>Custom dial library &amp; sync</span></div>
+            <div><strong>3D GNSS</strong><span>Workout route visualization</span></div>
+            <div><strong>Gemini AI</strong><span>On-demand coaching insights</span></div>
+          </div>
+          <div class="lab-foot">
+            <div class="tech-list">
+              <span>Android APK</span>
+              <span>BLE Protocol</span>
+              <span>Gemini AI</span>
+              <span>3D Maps</span>
+            </div>
+            <div class="inline-links">
+              <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" class="card-cta cyan">Live Site <span>→</span></a>
+              <a href="https://github.com/Tanvirahmmid/CMF-Health" target="_blank" rel="noopener noreferrer" class="card-cta muted">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Outflow -->
+        <article class="lab-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="lab-meta">
+            <span class="badge badge-violet">Android App</span>
+            <span class="ext-pill">ELECTRO</span>
+          </div>
+          <h3>Outflow</h3>
+          <p>
+            Custom Android application engineered for streamlined daily flow, clean mobile UX, and responsive on-device performance — built in the ELECTRO indie lab.
+          </p>
+          <div class="tech-list">
+            <span>Android</span>
+            <span>Mobile UX</span>
+            <span>Performance</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="outflow">View details <span>→</span></button>
+        </article>
+
+        <!-- MikroTik Manager -->
+        <article class="lab-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="lab-meta">
+            <span class="badge badge-orange">Networking Utility</span>
+            <span class="ext-pill">RouterOS</span>
+          </div>
+          <h3>MikroTik Manager</h3>
+          <p>
+            Dedicated Android management app for <strong>MikroTik routers</strong> — designed to monitor traffic, manage connections, and streamline network admin tasks right from your pocket.
+          </p>
+          <div class="tech-list">
+            <span>Android</span>
+            <span>MikroTik / RouterOS</span>
+            <span>Networking</span>
+          </div>
+          <button type="button" class="card-inspect" data-open="mikrotik">View details <span>→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 / OPEN-SOURCE ARCHIVE -->
     <section class="section container" id="projects">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">01 / Selected Work</span>
-          <h2>Things I've Built &amp; Shipped</h2>
-          <p>From privacy-first Android wearables and HyperOS launcher mods to enterprise Spring Boot &amp; Angular apps.</p>
+          <span class="eyebrow">03 / GitHub Engineering Archive</span>
+          <h2>Full-Stack &amp; Web Builds</h2>
+          <p>A curated slice from my 33+ public repositories across Spring Boot, Angular, PostgreSQL, PHP/MySQL, and TypeScript.</p>
         </div>
 
         <div class="filter-tabs" role="tablist" aria-label="Filter projects">
           <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-tab" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; Mods</button>
           <button class="filter-tab" data-filter="fullstack" role="tab" aria-selected="false">Full-Stack</button>
           <button class="filter-tab" data-filter="web" role="tab" aria-selected="false">Web &amp; APIs</button>
         </div>
       </div>
 
       <div class="projects-grid">
-        <!-- Flagship 1: CMF-Health -->
-        <article class="project-card flagship reveal" data-category="mobile">
-          <div class="card-spotlight"></div>
-          <div class="project-top">
-            <div class="badge-group">
-              <span class="badge badge-orange">★ Flagship</span>
-              <span class="badge badge-cyan">100% Local</span>
-            </div>
-            <div class="project-links">
-              <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" aria-label="CMF-Health Live Website" title="Live Showcase">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
-              </a>
-              <a href="https://github.com/Tanvirahmmid/CMF-Health" target="_blank" rel="noopener noreferrer" aria-label="CMF-Health GitHub" title="Source / Releases">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3>CMF-Health</h3>
-          <p>
-            Companion Android app for <strong>CMF Watch Pro 2</strong> with zero telemetry. Tracks workouts, 3D GPS/GNSS routes, 24/7 heart rate, SpO2, sleep stages, stress, and water intake — complete with <strong>Gemini AI health coaching</strong> and 900+ watch faces.
-          </p>
-          <div class="tech-list">
-            <span>Android APK</span>
-            <span>Gemini AI</span>
-            <span>3D GPS Maps</span>
-            <span>BLE Wearable</span>
-            <span>Zero Telemetry</span>
-          </div>
-          <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" class="card-cta">
-            Open Live Showcase <span>→</span>
-          </a>
-        </article>
-
-        <!-- Flagship 2: Luncher-Mod-OS4 -->
-        <article class="project-card flagship reveal" data-category="mobile">
-          <div class="card-spotlight"></div>
-          <div class="project-top">
-            <div class="badge-group">
-              <span class="badge badge-orange">★ Flagship</span>
-              <span class="badge badge-slate">Magisk / KSU</span>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" aria-label="Luncher-Mod-OS4 GitHub" title="View Repository">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3>Luncher-Mod-OS4</h3>
-          <p>
-            Modernized <strong>HyperOS 4 (Android 15/16)</strong> Rust/Flutter launcher mod for Magisk, KernelSU, and APatch. Paired with a redesigned <strong>Material You / Monet</strong> settings app offering live launcher config, native <code>libgui.so</code> spring animations, and icon shape masking.
-          </p>
-          <div class="tech-list">
-            <span>HyperOS 4</span>
-            <span>Rust / Flutter</span>
-            <span>Material You</span>
-            <span>Shell</span>
-            <span>AGPL-3.0</span>
-          </div>
-          <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" class="card-cta">
-            Explore Repository <span>→</span>
-          </a>
-        </article>
-
-        <!-- Project 3: BRAC IT Final Project -->
         <article class="project-card reveal" data-category="fullstack">
           <div class="card-spotlight"></div>
           <div class="project-top">
-            <span class="badge badge-slate">Enterprise Capstone</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Finial_project_BracIT-SpringBoot-" target="_blank" rel="noopener noreferrer" title="Spring Boot Backend">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3>BRAC IT Final Project</h3>
-          <p>
-            End-to-end full-stack capstone separating a clean RESTful <strong>Spring Boot</strong> backend from a modular <strong>Angular + TypeScript</strong> client.
-          </p>
-          <div class="tech-list">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Angular</span>
-            <span>TypeScript</span>
-          </div>
-        </article>
-
-        <!-- Project 4: Spring Boot + Angular + PostgreSQL -->
-        <article class="project-card reveal" data-category="fullstack">
-          <div class="card-spotlight"></div>
-          <div class="project-top">
-            <span class="badge badge-cyan">★ Starred on GitHub</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Project-Springboot-Angular-postgresql-" target="_blank" rel="noopener noreferrer" title="View Repository">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
+            <span class="badge badge-cyan">★ Starred Repo</span>
+            <a href="https://github.com/Tanvirahmmid/Project-Springboot-Angular-postgresql-" target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
           </div>
           <h3>Spring Boot × Angular × PostgreSQL</h3>
-          <p>
-            Full-stack CRUD application powered by Spring Boot REST APIs, <strong>Spring Data JPA</strong>, PostgreSQL persistence, and Angular reactive forms with validation.
-          </p>
-          <div class="tech-list">
-            <span>Spring Data JPA</span>
-            <span>PostgreSQL</span>
-            <span>Angular</span>
-            <span>REST API</span>
-          </div>
+          <p>Full-stack CRUD architecture powered by Spring Boot REST APIs, Spring Data JPA, PostgreSQL persistence, and Angular reactive forms with validation.</p>
+          <div class="tech-list"><span>Java</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Angular</span></div>
         </article>
 
-        <!-- Project 5: E-Bank -->
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="card-spotlight"></div>
+          <div class="project-top">
+            <span class="badge badge-slate">Capstone</span>
+            <a href="https://github.com/Tanvirahmmid/Finial_project_BracIT-SpringBoot-" target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
+          </div>
+          <h3>BRAC IT Full-Stack Capstone</h3>
+          <p>Decoupled enterprise training capstone pairing a Spring Boot backend API with a modular Angular + TypeScript client.</p>
+          <div class="tech-list"><span>Spring Boot</span><span>Angular</span><span>TypeScript</span></div>
+        </article>
+
         <article class="project-card reveal" data-category="fullstack">
           <div class="card-spotlight"></div>
           <div class="project-top">
             <span class="badge badge-slate">FinTech</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/e-bank" target="_blank" rel="noopener noreferrer" title="View Repository">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
+            <a href="https://github.com/Tanvirahmmid/e-bank" target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
           </div>
           <h3>E-Bank</h3>
-          <p>
-            Digital banking architecture focused on reliable account workflows, clean backend domain modeling, and user-centric web experiences.
-          </p>
-          <div class="tech-list">
-            <span>Banking Domain</span>
-            <span>Backend</span>
-            <span>Full-Stack</span>
-          </div>
+          <p>Digital banking platform concept focused on structured account management, transaction clarity, and clean backend domain modeling.</p>
+          <div class="tech-list"><span>Banking Domain</span><span>Backend</span><span>Web</span></div>
         </article>
 
-        <!-- Project 6: Weather RapidAPI -->
         <article class="project-card reveal" data-category="web">
           <div class="card-spotlight"></div>
           <div class="project-top">
-            <span class="badge badge-slate">API Integration</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Weather-RapidAPI-" target="_blank" rel="noopener noreferrer" title="View Repository">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
+            <span class="badge badge-slate">API Client</span>
+            <a href="https://github.com/Tanvirahmmid/Weather-RapidAPI-" target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
           </div>
           <h3>Weather Dashboard (RapidAPI)</h3>
-          <p>
-            Responsive TypeScript weather client integrating live forecast endpoints via RapidAPI for instant city lookups and clean data display.
-          </p>
-          <div class="tech-list">
-            <span>TypeScript</span>
-            <span>RapidAPI</span>
-            <span>Angular</span>
-          </div>
+          <p>Responsive TypeScript client consuming live weather forecast APIs via RapidAPI with fast city lookup and clean presentation.</p>
+          <div class="tech-list"><span>TypeScript</span><span>RapidAPI</span><span>Angular</span></div>
         </article>
 
-        <!-- Project 7: E-Commerce Management -->
         <article class="project-card reveal" data-category="web">
           <div class="card-spotlight"></div>
           <div class="project-top">
             <span class="badge badge-slate">Web Platform</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Ecommarce_Management-PHP-AJAX-MY_SQL-JS-" target="_blank" rel="noopener noreferrer" title="View Repository">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
+            <a href="https://github.com/Tanvirahmmid/Ecommarce_Management-PHP-AJAX-MY_SQL-JS-" target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
           </div>
           <h3>E-Commerce Management</h3>
-          <p>
-            Dynamic storefront and admin management platform built with asynchronous AJAX workflows, relational MySQL schemas, PHP, and vanilla JS.
-          </p>
-          <div class="tech-list">
-            <span>PHP</span>
-            <span>AJAX</span>
-            <span>MySQL</span>
-            <span>JavaScript</span>
-          </div>
+          <p>Dynamic storefront and admin management system built with PHP, asynchronous AJAX interactions, MySQL, and JavaScript.</p>
+          <div class="tech-list"><span>PHP</span><span>AJAX</span><span>MySQL</span><span>JS</span></div>
         </article>
 
-        <!-- Project 8: AIUB Book Store -->
         <article class="project-card reveal" data-category="web">
           <div class="card-spotlight"></div>
           <div class="project-top">
-            <span class="badge badge-slate">AIUB Project</span>
-            <div class="project-links">
-              <a href="https://github.com/Tanvirahmmid/Aiub-Book-store-Management." target="_blank" rel="noopener noreferrer" title="View Repository">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              </a>
-            </div>
+            <span class="badge badge-slate">Academic</span>
+            <a href="https://github.com/Tanvirahmmid/Aiub-Book-store-Management." target="_blank" rel="noopener noreferrer" class="ext-icon">↗</a>
           </div>
           <h3>AIUB Book Store Management</h3>
-          <p>
-            Campus bookstore inventory and sales management system designed to streamline cataloging, orders, and daily operations.
-          </p>
-          <div class="tech-list">
-            <span>Database</span>
-            <span>Inventory</span>
-            <span>Academic</span>
-          </div>
+          <p>Campus bookstore inventory and sales management system streamlining book cataloging, orders, and daily operations.</p>
+          <div class="tech-list"><span>Inventory</span><span>Database</span><span>AIUB</span></div>
         </article>
       </div>
 
       <div class="more-repos reveal">
         <a href="https://github.com/Tanvirahmmid?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <span>View all 33 repositories on GitHub</span>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          <span>Browse all 33+ repositories on GitHub</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </div>
     </section>
 
-    <!-- Tech Stack Bento -->
+    <!-- 04 / TECH STACK -->
     <section class="section container" id="stack">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">02 / Technical Arsenal</span>
-          <h2>Tools of the Trade</h2>
-          <p>Balanced across enterprise JVM backends, modern TypeScript frontends, and low-level Android customization.</p>
+          <span class="eyebrow">04 / Technical Arsenal</span>
+          <h2>Full-Stack to Low-Level</h2>
+          <p>A rare hybrid skillset bridging enterprise JVM backends, modern web frontends, Android apps, and custom ROM internals.</p>
         </div>
       </div>
 
       <div class="bento-grid">
         <div class="bento-card reveal">
           <div class="bento-icon orange">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
           </div>
-          <h3>Backend &amp; Data</h3>
-          <p>Designing clean REST APIs, relational mappings, and durable server logic.</p>
+          <h3>Enterprise Backend</h3>
+          <p>Scalable APIs, relational data modeling, and production systems powering BRAC IT platforms.</p>
           <div class="pill-cloud">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Spring Data JPA</span>
-            <span>PostgreSQL</span>
-            <span>MySQL</span>
-            <span>PHP</span>
-            <span>REST APIs</span>
+            <span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>MySQL</span><span>REST APIs</span><span>PHP</span>
           </div>
         </div>
 
         <div class="bento-card reveal">
           <div class="bento-icon cyan">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
           </div>
           <h3>Frontend &amp; Web</h3>
-          <p>Responsive, reactive interfaces engineered for clarity and speed.</p>
+          <p>Clean, responsive interfaces engineered for complex enterprise forms and fast interactions.</p>
           <div class="pill-cloud">
-            <span>Angular</span>
-            <span>TypeScript</span>
-            <span>JavaScript</span>
-            <span>Reactive Forms</span>
-            <span>HTML5 &amp; CSS3</span>
-            <span>AJAX</span>
-            <span>MERN Stack</span>
+            <span>Angular</span><span>TypeScript</span><span>JavaScript</span><span>Reactive Forms</span><span>HTML5 / CSS3</span><span>AJAX</span><span>MERN</span>
+          </div>
+        </div>
+
+        <div class="bento-card reveal">
+          <div class="bento-icon violet">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3>HyperOS ROM &amp; Android</h3>
+          <p>System-level customization, custom launcher mods, wearable BLE apps, and root modules.</p>
+          <div class="pill-cloud">
+            <span>HyperOS 4 ROM</span><span>Android</span><span>Rust / Flutter Mods</span><span>Magisk / KernelSU</span><span>APatch</span><span>Material You / Monet</span><span>BLE</span>
           </div>
         </div>
 
         <div class="bento-card reveal">
           <div class="bento-icon orange">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>
           </div>
-          <h3>Android &amp; System Mods</h3>
-          <p>Hands-on mobile systems engineering with an eye for fluid UI and privacy.</p>
+          <h3>Networking, AI &amp; Tooling</h3>
+          <p>Practical engineering utilities from RouterOS management to AI integration and CI basics.</p>
           <div class="pill-cloud">
-            <span>Android APK</span>
-            <span>HyperOS 4</span>
-            <span>Rust / Flutter Mods</span>
-            <span>Magisk / KernelSU</span>
-            <span>Material You / Monet</span>
-            <span>BLE Wearables</span>
-          </div>
-        </div>
-
-        <div class="bento-card reveal">
-          <div class="bento-icon cyan">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </div>
-          <h3>Workflow &amp; Quality</h3>
-          <p>Strong computer science fundamentals and shipping discipline.</p>
-          <div class="pill-cloud">
-            <span>Git &amp; GitHub</span>
-            <span>GitHub Pages</span>
-            <span>OOP &amp; DSA</span>
-            <span>Software Testing (SQT)</span>
-            <span>Shell Scripting</span>
-            <span>Gemini AI Integration</span>
+            <span>MikroTik / RouterOS</span><span>Gemini AI</span><span>Git &amp; GitHub</span><span>GitHub Pages</span><span>Shell</span><span>SQT</span><span>OOP / DSA</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Engineering Journey -->
+    <!-- 05 / TIMELINE -->
     <section class="section container" id="journey">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">03 / Engineering Timeline</span>
-          <h2>The Journey So Far</h2>
-          <p>From university web projects to enterprise Java systems and shipping custom Android apps.</p>
+          <span class="eyebrow">05 / Engineering Timeline</span>
+          <h2>Career &amp; Craft Evolution</h2>
         </div>
       </div>
 
@@ -538,54 +645,52 @@
         <div class="timeline-item reveal">
           <div class="timeline-marker active"></div>
           <div class="timeline-content">
-            <span class="timeline-date">Present · ELECTRO Era</span>
-            <h3>Android Companion Apps, AI &amp; HyperOS Engineering</h3>
+            <span class="timeline-date">Present · BRAC IT &amp; ELECTRO Lab</span>
+            <h3>Software Engineer @ BRAC IT · HyperOS Custom ROM Dev</h3>
             <p>
-              Shipped <strong>CMF-Health</strong> — a 100% local Android companion app for CMF Watch Pro 2 with Gemini AI health coaching and 3D GPS maps — and maintain <strong>Luncher-Mod-OS4</strong>, bringing Monet theming and spring animations to HyperOS 4.
+              Building and scaling enterprise software across <strong>BRAC MIS, BRAC Global One Source, BRAC BEP, and BRAC CSAU</strong> — while shipping indie Android &amp; system projects including <strong>HyperOS Launcher Mod, CMF-Health, Outflow, and MikroTik Manager</strong>.
             </p>
           </div>
         </div>
 
         <div class="timeline-item reveal">
-          <div class="timeline-marker"></div>
+          <div class="timeline-marker cyan"></div>
           <div class="timeline-content">
-            <span class="timeline-date">BRAC IT</span>
-            <h3>Enterprise Full-Stack Development</h3>
+            <span class="timeline-date">Enterprise Full-Stack Track</span>
+            <h3>Java, Spring Boot &amp; Angular Architecture</h3>
             <p>
-              Built production-style architectures with <strong>Java, Spring Boot, Spring Data JPA, PostgreSQL, and Angular</strong>. Delivered the BRAC IT full-stack capstone alongside multiple CRUD, relational mapping, and API projects.
+              Delivered production-style decoupled web apps, relational JPA entity models, PostgreSQL backends, and reactive Angular clients through intensive BRAC IT engineering training and capstone delivery.
             </p>
           </div>
         </div>
 
         <div class="timeline-item reveal">
-          <div class="timeline-marker"></div>
+          <div class="timeline-marker violet"></div>
           <div class="timeline-content">
             <span class="timeline-date">2022 · Foundations</span>
-            <h3>Web Technologies, Databases &amp; Core CS at AIUB</h3>
+            <h3>AIUB Software Engineering &amp; First Public Releases</h3>
             <p>
-              Started shipping public code on GitHub — building E-Commerce Management (PHP/AJAX/MySQL), AIUB Book Store Management, Java OOP practice, HackerRank challenges, and software quality testing coursework.
+              Kicked off my public GitHub journey — shipping PHP/AJAX/MySQL e-commerce systems, campus inventory tools, Java OOP coursework, HackerRank problem sets, and SQT fundamentals.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact / Gift CTA -->
+    <!-- 06 / CONTACT -->
     <section class="section container" id="contact">
       <div class="cta-card reveal">
-        <div class="cta-glow"></div>
-        <span class="eyebrow">04 / Let's Connect</span>
-        <h2>Got a cool project or role in mind?</h2>
+        <span class="eyebrow">06 / Open Channel</span>
+        <h2>Let's build something <span class="gradient-text">legendary.</span></h2>
         <p>
-          I'm always down to collaborate on full-stack engineering, Spring Boot / Angular systems, or ambitious Android &amp; open-source ideas.
+          Whether it's enterprise system engineering, Android app development, MikroTik tooling, or HyperOS customization — my inbox is open.
         </p>
-
         <div class="cta-actions">
-          <button type="button" class="btn btn-primary" id="ctaCopyEmail">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <button type="button" class="btn btn-primary magnetic" id="ctaCopyEmail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span>tanvirahmed.electro@gmail.com</span>
           </button>
-          <a href="https://github.com/Tanvirahmmid" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <a href="https://github.com/Tanvirahmmid" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
             <span>GitHub Profile ↗</span>
           </a>
         </div>
@@ -593,31 +698,41 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="footer container">
     <div class="footer-left">
       <span class="brand-mark small">T</span>
-      <span>Tanvir Ahmmad · Built with code &amp; caffeine in Dhaka</span>
+      <span>Tanvir Ahmmad · BRAC IT · ELECTRO Lab · Dhaka</span>
     </div>
     <div class="footer-right">
-      <span class="gift-note">Crafted with care as a gift from Gemini ✦</span>
-      <a href="#top" class="back-top">Back to top ↑</a>
+      <span class="gift-note">Crafted as a gift by Gemini ✦</span>
+      <a href="#top" class="back-top">Top ↑</a>
     </div>
   </footer>
 
-  <!-- Command Palette Modal -->
+  <!-- Case Study / Details Modal -->
+  <div class="modal-backdrop" id="detailBackdrop" hidden>
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="modal-close" id="detailClose" aria-label="Close modal">✕</button>
+      <span class="eyebrow" id="detailTag">Overview</span>
+      <h3 id="detailTitle">Project</h3>
+      <p id="detailBody"></p>
+      <div class="detail-bullets" id="detailBullets"></div>
+      <div class="tech-list" id="detailTech"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
   <div class="cmd-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick command palette">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
       <div class="cmd-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="cmdInput" placeholder="Jump to section or run an action..." autocomplete="off" />
+        <input type="text" id="cmdInput" placeholder="Jump to section, project, or action..." autocomplete="off" />
         <kbd>ESC</kbd>
       </div>
       <div class="cmd-list" id="cmdList"></div>
     </div>
   </div>
 
-  <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
