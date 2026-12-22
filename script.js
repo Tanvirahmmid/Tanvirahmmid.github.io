@@ -242,6 +242,23 @@
   document.getElementById("detailClose")?.addEventListener("click", closeDetail);
   backdrop?.addEventListener("click", (e) => { if (e.target === backdrop) closeDetail(); });
 
+  /* Image Lightbox */
+  const lbBackdrop = document.getElementById("lightboxBackdrop");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCaption");
+  function closeLightbox() { if (lbBackdrop) lbBackdrop.hidden = true; }
+  document.querySelectorAll("[data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (!lbBackdrop || !lbImg || !lbCap) return;
+      lbImg.src = btn.dataset.zoom;
+      lbImg.alt = btn.dataset.caption || "Preview";
+      lbCap.textContent = btn.dataset.caption || "";
+      lbBackdrop.hidden = false;
+    });
+  });
+  document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
+  lbBackdrop?.addEventListener("click", (e) => { if (e.target === lbBackdrop) closeLightbox(); });
+
   /* Toast & Email */
   const toastEl = document.getElementById("toast");
   let tt = null;
@@ -294,6 +311,6 @@
   cmdBackdrop?.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (cmdBackdrop?.hidden) openCmd(); else closeCmd(); }
-    else if (e.key === "Escape") { closeCmd(); closeDetail(); }
+    else if (e.key === "Escape") { closeCmd(); closeDetail(); closeLightbox(); }
   });
 })();

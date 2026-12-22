@@ -308,63 +308,33 @@
               <button type="button" class="inspect-btn" data-open="bep">Open full overview →</button>
             </div>
 
-            <!-- Privacy-safe Animated Dashboard Visual Preview -->
-            <div class="visual-frame" aria-hidden="true">
+            <!-- Real BEP Screenshot Preview (click to zoom) -->
+            <button type="button" class="visual-frame shot-btn" data-zoom="assets/bep.jpeg" data-caption="BRAC Education Programme (BEP) — Nationwide Dashboard" aria-label="View full BEP screenshot">
               <div class="vf-bar">
                 <span class="vf-dots"><i></i><i></i><i></i></span>
-                <span class="vf-title">bep-dashboard · nationwide</span>
-                <span class="vf-live">LIVE</span>
+                <span class="vf-title">bep-dashboard · preview</span>
+                <span class="vf-zoom">⤢ Zoom</span>
               </div>
-              <div class="bep-mock-body">
-                <div class="mock-kpis">
-                  <div class="mock-kpi">
-                    <span class="mk-lbl">Divisions</span>
-                    <span class="mk-val">8 Regions</span>
-                  </div>
-                  <div class="mock-kpi">
-                    <span class="mk-lbl">Filters</span>
-                    <span class="mk-val">District Map</span>
-                  </div>
-                  <div class="mock-kpi accent">
-                    <span class="mk-lbl">Modules</span>
-                    <span class="mk-val">Attendance · Health</span>
-                  </div>
-                </div>
-                <div class="mock-chart">
-                  <div class="bar-col"><span style="--h:58%"></span><em>N</em></div>
-                  <div class="bar-col"><span style="--h:82%"></span><em>NW</em></div>
-                  <div class="bar-col"><span style="--h:68%"></span><em>C</em></div>
-                  <div class="bar-col"><span style="--h:94%"></span><em>NE</em></div>
-                  <div class="bar-col"><span style="--h:76%"></span><em>E</em></div>
-                  <div class="bar-col"><span style="--h:62%"></span><em>SW</em></div>
-                  <div class="bar-col"><span style="--h:88%"></span><em>S</em></div>
-                  <div class="bar-col"><span style="--h:72%"></span><em>SE</em></div>
-                </div>
-                <div class="mock-pills">
-                  <span>● Quantitative Index</span>
-                  <span>● Qualitative Index</span>
-                  <span>● Audit Logs</span>
-                </div>
+              <div class="shot-wrap">
+                <img src="assets/bep.jpeg" alt="BRAC Education Programme (BEP) dashboard preview" class="shot-img" loading="lazy" />
               </div>
-            </div>
+            </button>
           </div>
         </article>
 
         <!-- Knowledge Repository (One Source) with Mini Library Grid Preview -->
         <article class="bento-item spot-card reveal">
           <div class="card-spotlight"></div>
-          <div class="visual-frame compact" aria-hidden="true">
+          <button type="button" class="visual-frame compact shot-btn" data-zoom="assets/one-source.jpeg" data-caption="BRAC Knowledge Repository (One Source)" aria-label="View full One Source screenshot">
             <div class="vf-bar">
               <span class="vf-dots"><i></i><i></i><i></i></span>
               <span class="vf-title">one-source · repository</span>
+              <span class="vf-zoom">⤢ Zoom</span>
             </div>
-            <div class="repo-mock-grid">
-              <div class="doc-tile"><span class="doc-badge pdf">PDF</span><span class="doc-line"></span><span class="doc-line short"></span></div>
-              <div class="doc-tile"><span class="doc-badge csv">CSV</span><span class="doc-line"></span><span class="doc-line short"></span></div>
-              <div class="doc-tile"><span class="doc-badge doc">DOC</span><span class="doc-line"></span><span class="doc-line short"></span></div>
-              <div class="doc-tile"><span class="doc-badge pdf">RPT</span><span class="doc-line"></span><span class="doc-line short"></span></div>
+            <div class="shot-wrap compact-shot">
+              <img src="assets/one-source.jpeg" alt="BRAC Knowledge Repository (One Source) preview" class="shot-img" loading="lazy" />
             </div>
-          </div>
+          </button>
           <div class="item-head">
             <div class="tag-row">
               <span class="chip chip-magenta">One Source</span>
@@ -639,6 +609,15 @@
     <span>© 2026 Md Tanvir Ahmmad · Software Engineer at BRAC IT · Dhaka, Bangladesh</span>
     <a href="#top" class="back-top">Back to top ↑</a>
   </footer>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxBackdrop" hidden>
+    <div class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button type="button" class="modal-close" id="lightboxClose" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
 
   <!-- Detail Modal -->
   <div class="modal-backdrop" id="detailBackdrop" hidden>
