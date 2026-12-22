@@ -1,60 +1,157 @@
 (() => {
   const EMAIL = "tanvirahmmid@gmail.com";
   const html = document.documentElement;
-  const themeLabel = document.getElementById("themeLabel");
 
-  /* Theme Toggle (default light editorial paper) */
-  const saved = localStorage.getItem("tanvir-editorial-theme");
-  if (saved === "dark" || saved === "light") {
-    html.setAttribute("data-theme", saved);
+  /* Theme Toggle */
+  const savedTheme = localStorage.getItem("tanvir-theme");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    html.setAttribute("data-theme", savedTheme);
   }
-  function syncThemeLabel() {
-    if (!themeLabel) return;
-    themeLabel.textContent = html.getAttribute("data-theme") === "dark" ? "Light" : "Dark";
-  }
-  syncThemeLabel();
-
-  document.getElementById("themeToggle")?.addEventListener("click", () => {
+  function toggleTheme() {
     const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
     html.setAttribute("data-theme", next);
-    localStorage.setItem("tanvir-editorial-theme", next);
-    syncThemeLabel();
+    localStorage.setItem("tanvir-theme", next);
+    showToast(`Switched to ${next} mode`);
+  }
+  document.getElementById("themeToggle")?.addEventListener("click", toggleTheme);
+
+  /* Mobile Drawer */
+  const mobileBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+  mobileBtn?.addEventListener("click", () => mobileDrawer?.classList.toggle("open"));
+  mobileDrawer?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => mobileDrawer.classList.remove("open"))
+  );
+
+  /* Scroll Progress */
+  const progressBar = document.getElementById("scrollProgress");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressBar) progressBar.style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+  }, { passive: true });
+
+  /* Subtle Cursor Glow */
+  const glow = document.getElementById("cursorGlow");
+  window.addEventListener("mousemove", (e) => {
+    if (!glow) return;
+    glow.style.opacity = "1";
+    glow.style.left = `${e.clientX}px`;
+    glow.style.top = `${e.clientY}px`;
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => {
+    if (glow) glow.style.opacity = "0";
   });
 
-  /* Mobile Nav */
-  const menuToggle = document.getElementById("menuToggle");
-  const mobileNav = document.getElementById("mobileNav");
-  menuToggle?.addEventListener("click", () => mobileNav?.classList.toggle("open"));
-  mobileNav?.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => mobileNav.classList.remove("open"))
-  );
-
-  /* Reading Progress */
-  const progress = document.getElementById("readingProgress");
-  window.addEventListener(
-    "scroll",
-    () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) progress.style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
-    },
-    { passive: true }
-  );
-
   /* Reveal on Scroll */
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          obs.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-  );
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
   document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
 
-  /* Copy Email */
+  /* Detail Modal */
+  const CASES = {
+    bep: {
+      tag: "BRAC IT · Flagship Education Programme (Est. 1985)",
+      title: "BRAC Education Programme (BEP)",
+      body: "BEP is the world's largest non-formal education system — expanding inclusive, quality learning to underprivileged children, girls, and rural communities across Bangladesh through community schools, ECD/Play Labs, and secondary support.",
+      bullets: [
+        "Built and enhanced nationwide interactive dashboards filtered by division, district & institute",
+        "Supported modules for students, teachers, attendance, assessments, school health & audit logs",
+        "Maintained enterprise UI across modern Angular and legacy AngularJS with Bootstrap & CSS",
+      ],
+      tech: ["Java", "Spring Boot", "Angular", "AngularJS", "Bootstrap", "CSS3"],
+    },
+    onesource: {
+      tag: "BRAC IT · Centralized Knowledge Hub",
+      title: "BRAC Knowledge Repository (One Source)",
+      body: "BRAC's single source of truth for preserving and sharing institutional memory — housing research reports, policy briefs, operational guidelines, and programme documents across teams.",
+      bullets: [
+        "Centralized document search, date/category filters, upload & download workflows",
+        "Role-based access controls supporting BRAC divisions and internal teams",
+        "Favorites, view tracking, and clean card/list document discovery experiences",
+      ],
+      tech: ["Java", "Spring Boot", "Angular", "REST API", "CSS3"],
+    },
+    meal: {
+      tag: "BRAC IT · Impact & Quality Framework",
+      title: "BRAC MEAL",
+      body: "MEAL stands for Monitoring, Evaluation, Accountability, and Learning — BRAC's integrated framework for tracking field-level progress, evaluating real-world impact, upholding safeguarding, and driving adaptive learning.",
+      bullets: [
+        "Monitoring: continuous tracking of project activities, outputs & field indicators",
+        "Evaluation: systematic measurement of programme relevance, efficiency & long-term impact",
+        "Accountability & Learning: transparent feedback mechanisms that turn evidence into action",
+      ],
+      tech: ["Java", "Spring Boot", "Angular", "SQL", "Reporting"],
+    },
+    csau: {
+      tag: "BRAC IT · Compliance & Service Assurance Unit",
+      title: "BRAC CSAU",
+      body: "CSAU (Compliance & Service Assurance Unit) oversees compliance monitoring, service quality standards, and operational assurance across BRAC workflows.",
+      bullets: [
+        "Full-stack feature delivery, workflow enhancements & production reliability support",
+        "Maintenance across Spring Boot backends and legacy AngularJS + Bootstrap frontends",
+        "Built to ensure consistent quality assurance and audit readiness",
+      ],
+      tech: ["Java", "Spring Boot", "AngularJS", "Bootstrap", "CSS"],
+    },
+    outflow: {
+      tag: "Android App · Mobile",
+      title: "Outflow",
+      body: "Independent Android application designed with clean Material UI, smooth transitions, and fast everyday performance.",
+      bullets: [
+        "Crafted with Flutter & Kotlin for responsive mobile ergonomics",
+        "Minimal, modern interface focused on speed and clarity",
+        "Built and maintained independently",
+      ],
+      tech: ["Flutter", "Kotlin", "Android", "Material UI"],
+    },
+    mikrotik: {
+      tag: "Android Lab · Networking Utility",
+      title: "MikroTik Manager",
+      body: "Dedicated Android tool for managing and monitoring MikroTik routers from mobile — streamlining practical RouterOS administration.",
+      bullets: [
+        "Quick router status monitoring and connection management",
+        "Clean mobile UI built for fast diagnostics on the go",
+        "Engineered for network admins and power users",
+      ],
+      tech: ["Android", "Kotlin", "Flutter", "MikroTik", "RouterOS"],
+    },
+  };
+
+  const detailBackdrop = document.getElementById("detailBackdrop");
+  const detailTag = document.getElementById("detailTag");
+  const detailTitle = document.getElementById("detailTitle");
+  const detailBody = document.getElementById("detailBody");
+  const detailBullets = document.getElementById("detailBullets");
+  const detailTech = document.getElementById("detailTech");
+
+  function openDetail(key) {
+    const d = CASES[key];
+    if (!d || !detailBackdrop) return;
+    detailTag.textContent = d.tag;
+    detailTitle.textContent = d.title;
+    detailBody.textContent = d.body;
+    detailBullets.innerHTML = d.bullets.map((b) => `<div>${b}</div>`).join("");
+    detailTech.innerHTML = d.tech.map((t) => `<span>${t}</span>`).join("");
+    detailBackdrop.hidden = false;
+  }
+  function closeDetail() {
+    if (detailBackdrop) detailBackdrop.hidden = true;
+  }
+  document.querySelectorAll("[data-open]").forEach((btn) =>
+    btn.addEventListener("click", () => openDetail(btn.dataset.open))
+  );
+  document.getElementById("detailClose")?.addEventListener("click", closeDetail);
+  detailBackdrop?.addEventListener("click", (e) => {
+    if (e.target === detailBackdrop) closeDetail();
+  });
+
+  /* Toast + Copy Email */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
@@ -75,105 +172,59 @@
   document.getElementById("heroCopyEmail")?.addEventListener("click", copyEmail);
   document.getElementById("ctaCopyEmail")?.addEventListener("click", copyEmail);
 
-  /* Case Notes Modal */
-  const CASES = {
-    bep: {
-      tag: "Chapter I · 01 — BRAC IT Services Ltd.",
-      title: "BRAC Education Programme (BEP)",
-      body: "Launched in 1985, BEP is the world's largest non-formal education system — expanding inclusive, quality schooling to marginalized children, girls, and rural communities across Bangladesh.",
-      bullets: [
-        "Nationwide interactive dashboards filtered by division, district, category, and institute",
-        "Student & teacher tracking, attendance, assessments, school health, and audit logs",
-        "Full-stack delivery across Java, Spring Boot, Angular, and legacy AngularJS + Bootstrap",
-      ],
-      tech: "Java · Spring Boot · Angular · AngularJS · Bootstrap · CSS3",
-    },
-    onesource: {
-      tag: "Chapter I · 02 — BRAC IT Services Ltd.",
-      title: "BRAC Knowledge Repository (One Source)",
-      body: "BRAC's centralized institutional knowledge hub — preserving research reports, policy briefs, operational guidelines, and programme documents as a single source of truth.",
-      bullets: [
-        "Structured search, date and category filters, uploads, downloads, and favorites",
-        "Role-based access controls across BRAC divisions and teams",
-        "Clean, modern interface engineered for everyday document discovery",
-      ],
-      tech: "Java · Spring Boot · Angular · REST API · CSS3",
-    },
-    meal: {
-      tag: "Chapter I · 03 — BRAC IT Services Ltd.",
-      title: "BRAC MEAL",
-      body: "Monitoring, Evaluation, Accountability, and Learning — an integrated framework turning field-level data and community feedback into measurable programme impact.",
-      bullets: [
-        "Monitoring: continuous tracking of project activities, outputs, and indicators",
-        "Evaluation: systematic assessment of relevance, efficiency, and long-term impact",
-        "Accountability & Learning: safeguarding mechanisms and evidence-based adaptation",
-      ],
-      tech: "Java · Spring Boot · Angular · SQL · Reporting",
-    },
-    csau: {
-      tag: "Chapter I · 04 — BRAC IT Services Ltd.",
-      title: "BRAC CSAU",
-      body: "Compliance & Service Assurance Unit — BRAC's internal unit overseeing compliance monitoring, service quality standards, and operational assurance.",
-      bullets: [
-        "Full-stack feature delivery, workflow enhancements, and production support",
-        "Maintenance across Spring Boot services and legacy AngularJS + Bootstrap interfaces",
-        "Built for audit readiness and dependable daily operations",
-      ],
-      tech: "Java · Spring Boot · AngularJS · Bootstrap · CSS",
-    },
-    outflow: {
-      tag: "Chapter II · Android App",
-      title: "Outflow",
-      body: "Independent Android application designed with clean Material design, smooth navigation, and responsive on-device performance for everyday utility.",
-      bullets: [
-        "Built with Flutter & Kotlin for fast, fluid mobile ergonomics",
-        "Minimal, clutter-free visual language focused on usability",
-        "Developed and maintained independently",
-      ],
-      tech: "Flutter · Kotlin · Android · Material UI",
-    },
-    mikrotik: {
-      tag: "Chapter II · Networking Utility",
-      title: "MikroTik Manager",
-      body: "Dedicated Android utility for managing and monitoring MikroTik routers — bringing essential RouterOS administration straight to mobile.",
-      bullets: [
-        "Quick status checks, connection tracking, and router diagnostics on the go",
-        "Practical mobile UI tailored for network admins and power users",
-        "Built for speed and reliability on Android",
-      ],
-      tech: "Kotlin · Flutter · Android · MikroTik · RouterOS",
-    },
-  };
+  /* Command Palette */
+  const cmdBackdrop = document.getElementById("cmdBackdrop");
+  const cmdInput = document.getElementById("cmdInput");
+  const cmdList = document.getElementById("cmdList");
+  const actions = [
+    { label: "BRAC Enterprise Work", meta: "#brac", run: () => (location.hash = "#brac") },
+    { label: "Android Apps & Custom ROMs", meta: "#android", run: () => (location.hash = "#android") },
+    { label: "Tech Stack (Java, Spring Boot, Angular, Flutter, Kotlin)", meta: "#stack", run: () => (location.hash = "#stack") },
+    { label: "BRAC BEP (Education Programme)", meta: "Modal", run: () => openDetail("bep") },
+    { label: "BRAC Knowledge Repository (One Source)", meta: "Modal", run: () => openDetail("onesource") },
+    { label: "BRAC MEAL (Monitoring & Evaluation)", meta: "Modal", run: () => openDetail("meal") },
+    { label: "BRAC CSAU (Compliance & Assurance)", meta: "Modal", run: () => openDetail("csau") },
+    { label: "Outflow Details", meta: "Modal", run: () => openDetail("outflow") },
+    { label: "MikroTik Manager Details", meta: "Modal", run: () => openDetail("mikrotik") },
+    { label: "CMF-Health Live Showcase", meta: "External", run: () => window.open("https://tanvirahmmid.github.io/CMF-Health/", "_blank") },
+    { label: "Luncher-Mod-OS4 GitHub", meta: "External", run: () => window.open("https://github.com/Tanvirahmmid/Luncher-Mod-OS4", "_blank") },
+    { label: "Copy Email", meta: EMAIL, run: copyEmail },
+    { label: "Toggle Dark / Light Theme", meta: "UI", run: toggleTheme },
+  ];
 
-  const backdrop = document.getElementById("detailBackdrop");
-  const dTag = document.getElementById("detailTag");
-  const dTitle = document.getElementById("detailTitle");
-  const dBody = document.getElementById("detailBody");
-  const dBullets = document.getElementById("detailBullets");
-  const dTech = document.getElementById("detailTech");
-
-  function openDetail(key) {
-    const c = CASES[key];
-    if (!c || !backdrop) return;
-    dTag.textContent = c.tag;
-    dTitle.textContent = c.title;
-    dBody.textContent = c.body;
-    dBullets.innerHTML = c.bullets.map((b) => `<li>${b}</li>`).join("");
-    dTech.textContent = c.tech;
-    backdrop.hidden = false;
+  function openCmd() {
+    if (!cmdBackdrop || !cmdInput) return;
+    cmdBackdrop.hidden = false;
+    cmdInput.value = "";
+    renderCmd("");
+    setTimeout(() => cmdInput.focus(), 10);
   }
-  function closeDetail() {
-    if (backdrop) backdrop.hidden = true;
+  function closeCmd() { if (cmdBackdrop) cmdBackdrop.hidden = true; }
+  function renderCmd(q) {
+    if (!cmdList) return;
+    const t = q.trim().toLowerCase();
+    cmdList.innerHTML = "";
+    actions
+      .filter((a) => a.label.toLowerCase().includes(t) || a.meta.toLowerCase().includes(t))
+      .forEach((a) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cmd-item";
+        b.innerHTML = `<span>${a.label}</span><span class="meta">${a.meta}</span>`;
+        b.addEventListener("click", () => { closeCmd(); a.run(); });
+        cmdList.appendChild(b);
+      });
   }
-
-  document.querySelectorAll("[data-open]").forEach((btn) =>
-    btn.addEventListener("click", () => openDetail(btn.dataset.open))
-  );
-  document.getElementById("detailClose")?.addEventListener("click", closeDetail);
-  backdrop?.addEventListener("click", (e) => {
-    if (e.target === backdrop) closeDetail();
-  });
+  document.getElementById("cmdTrigger")?.addEventListener("click", openCmd);
+  cmdInput?.addEventListener("input", (e) => renderCmd(e.target.value));
+  cmdBackdrop?.addEventListener("click", (e) => { if (e.target === cmdBackdrop) closeCmd(); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeDetail();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (cmdBackdrop?.hidden) openCmd(); else closeCmd();
+    } else if (e.key === "Escape") {
+      closeCmd();
+      closeDetail();
+    }
   });
 })();
