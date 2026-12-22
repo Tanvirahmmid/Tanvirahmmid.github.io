@@ -1,5 +1,5 @@
 (() => {
-  const EMAIL = "tanvirahmed.electro@gmail.com";
+  const EMAIL = "tanvirahmmid@gmail.com";
   const html = document.documentElement;
 
   /* Theme Toggle */
@@ -56,46 +56,46 @@
   /* Detail Modal */
   const CASES = {
     bep: {
-      tag: "BRAC IT · Flagship Education Platform",
+      tag: "BRAC IT · Flagship Education Programme (Est. 1985)",
       title: "BRAC Education Programme (BEP)",
-      body: "Full-stack engineering across nationwide dashboards and the BEP Knowledge Repository — supporting program visibility, document sharing, and day-to-day operations across Bangladesh.",
+      body: "BEP is the world's largest non-formal education system — expanding inclusive, quality learning to underprivileged children, girls, and rural communities across Bangladesh through community schools, ECD/Play Labs, and secondary support.",
       bullets: [
-        "Nationwide interactive filtering by region, district, category, and institute",
-        "BEP Knowledge Repository with search, upload, download, view & favorites",
-        "Student/teacher metrics, assessments, attendance, school health & audit logs",
+        "Built and enhanced nationwide interactive dashboards filtered by division, district & institute",
+        "Supported modules for students, teachers, attendance, assessments, school health & audit logs",
+        "Maintained enterprise UI across modern Angular and legacy AngularJS with Bootstrap & CSS",
       ],
       tech: ["Java", "Spring Boot", "Angular", "AngularJS", "Bootstrap", "CSS3"],
     },
-    mis: {
-      tag: "BRAC IT · Enterprise MIS",
-      title: "BRAC MIS",
-      body: "Software engineering contributions on the BRAC Management Information System for structured operational tracking, reporting pipelines, and enterprise reliability.",
+    onesource: {
+      tag: "BRAC IT · Centralized Knowledge Hub",
+      title: "BRAC Knowledge Repository (One Source)",
+      body: "BRAC's single source of truth for preserving and sharing institutional memory — housing research reports, policy briefs, operational guidelines, and programme documents across teams.",
       bullets: [
-        "Scalable Java & Spring Boot backend services and REST APIs",
-        "Modern Angular modules alongside legacy AngularJS maintenance",
-        "Clean SQL data handling and dependable production support",
+        "Centralized document search, date/category filters, upload & download workflows",
+        "Role-based access controls supporting BRAC divisions and internal teams",
+        "Favorites, view tracking, and clean card/list document discovery experiences",
       ],
-      tech: ["Java", "Spring Boot", "Angular", "AngularJS", "SQL"],
+      tech: ["Java", "Spring Boot", "Angular", "REST API", "CSS3"],
     },
-    gos: {
-      tag: "BRAC IT · Unified Portal",
-      title: "BRAC Global One Source",
-      body: "Contributing to BRAC Global One Source to unify cross-team enterprise workflows under a single, dependable platform.",
+    meal: {
+      tag: "BRAC IT · Impact & Quality Framework",
+      title: "BRAC MEAL",
+      body: "MEAL stands for Monitoring, Evaluation, Accountability, and Learning — BRAC's integrated framework for tracking field-level progress, evaluating real-world impact, upholding safeguarding, and driving adaptive learning.",
       bullets: [
-        "Backend API integration and consistent data delivery",
-        "Responsive enterprise interfaces styled with CSS & Bootstrap",
-        "Collaborative delivery across QA, product, and engineering teams",
+        "Monitoring: continuous tracking of project activities, outputs & field indicators",
+        "Evaluation: systematic measurement of programme relevance, efficiency & long-term impact",
+        "Accountability & Learning: transparent feedback mechanisms that turn evidence into action",
       ],
-      tech: ["Java", "Spring Boot", "Angular", "REST API", "Bootstrap"],
+      tech: ["Java", "Spring Boot", "Angular", "SQL", "Reporting"],
     },
     csau: {
-      tag: "BRAC IT · Enterprise Application",
+      tag: "BRAC IT · Compliance & Service Assurance Unit",
       title: "BRAC CSAU",
-      body: "Ongoing development, enhancements, and maintenance of BRAC CSAU supporting dependable daily workflows.",
+      body: "CSAU (Compliance & Service Assurance Unit) oversees compliance monitoring, service quality standards, and operational assurance across BRAC workflows.",
       bullets: [
-        "Full-stack feature delivery and bug resolution",
-        "Legacy AngularJS interface updates and CSS/Bootstrap styling",
-        "Stability-focused Spring Boot backend support",
+        "Full-stack feature delivery, workflow enhancements & production reliability support",
+        "Maintenance across Spring Boot backends and legacy AngularJS + Bootstrap frontends",
+        "Built to ensure consistent quality assurance and audit readiness",
       ],
       tech: ["Java", "Spring Boot", "AngularJS", "Bootstrap", "CSS"],
     },
@@ -180,8 +180,10 @@
     { label: "BRAC Enterprise Work", meta: "#brac", run: () => (location.hash = "#brac") },
     { label: "Android Apps & Custom ROMs", meta: "#android", run: () => (location.hash = "#android") },
     { label: "Tech Stack (Java, Spring Boot, Angular, Flutter, Kotlin)", meta: "#stack", run: () => (location.hash = "#stack") },
-    { label: "BRAC BEP Overview", meta: "Modal", run: () => openDetail("bep") },
-    { label: "BRAC MIS Overview", meta: "Modal", run: () => openDetail("mis") },
+    { label: "BRAC BEP (Education Programme)", meta: "Modal", run: () => openDetail("bep") },
+    { label: "BRAC Knowledge Repository (One Source)", meta: "Modal", run: () => openDetail("onesource") },
+    { label: "BRAC MEAL (Monitoring & Evaluation)", meta: "Modal", run: () => openDetail("meal") },
+    { label: "BRAC CSAU (Compliance & Assurance)", meta: "Modal", run: () => openDetail("csau") },
     { label: "Outflow Details", meta: "Modal", run: () => openDetail("outflow") },
     { label: "MikroTik Manager Details", meta: "Modal", run: () => openDetail("mikrotik") },
     { label: "CMF-Health Live Showcase", meta: "External", run: () => window.open("https://tanvirahmmid.github.io/CMF-Health/", "_blank") },
