@@ -9,7 +9,7 @@
   <meta name="keywords" content="Md Tanvir Ahmmad, Tanvir Ahmmad, Tanvir Ahmmid, Tanvirahmmid, Software Engineer, BRAC IT, BRAC, BRAC BEP, BRAC Education Programme, BRAC Knowledge Repository, One Source, BRAC MEAL, BRAC CSAU, Java, Spring Boot, Angular, AngularJS, Android Developer, Flutter, Kotlin, HyperOS Custom ROM, Launcher Mod, CMF-Health, Outflow, MikroTik Manager, Bootstrap, CSS, Dhaka, Bangladesh" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://tanvirahmmid.github.io/" />
-  <meta name="theme-color" content="#09090b" />
+  <meta name="theme-color" content="#07080d" />
 
   <meta property="og:title" content="Md Tanvir Ahmmad — Software Engineer @ BRAC IT &amp; Android Developer" />
   <meta property="og:description" content="Software Engineer at BRAC IT (Java, Spring Boot, Angular, AngularJS) &amp; Android / HyperOS Custom ROM Developer (Flutter, Kotlin, CMF-Health, Outflow, MikroTik Manager)." />
@@ -69,16 +69,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2309090b'/%3E%3Cpath d='M16 20h32v7H35.5v20h-7V27H16z' fill='%23EC008C'/%3E%3Ccircle cx='49' cy='46' r='4.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2307080d'/%3E%3Cpath d='M16 20h32v7H35.5v20h-7V27H16z' fill='%23EC008C'/%3E%3Ccircle cx='49' cy='46' r='4.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Clean ambient backdrop -->
+  <!-- Live Animated Mesh Canvas + Aurora Orbs -->
+  <canvas id="meshCanvas" class="mesh-canvas" aria-hidden="true"></canvas>
   <div class="ambient" aria-hidden="true">
-    <div class="spotlight-top"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
     <div class="subtle-grid"></div>
     <div class="cursor-glow" id="cursorGlow"></div>
   </div>
@@ -126,7 +128,7 @@
   </header>
 
   <main id="top">
-    <!-- Modern Editorial Hero -->
+    <!-- Hero -->
     <section class="hero container">
       <div class="hero-content reveal">
         <div class="eyebrow-pill">
@@ -138,6 +140,11 @@
           Md Tanvir Ahmmad
           <span class="sub-headline">Enterprise Software Engineer<br />&amp; <span class="accent-gradient">Android Developer.</span></span>
         </h1>
+
+        <div class="typing-row" aria-live="polite">
+          <span class="typing-prefix">&gt;_</span>
+          <span class="typewriter" id="typewriter">Building BRAC BEP, One Source, MEAL &amp; CSAU</span><span class="caret">|</span>
+        </div>
 
         <p class="hero-summary">
           I build nationwide enterprise platforms for <strong>BRAC</strong> using <strong>Java, Spring Boot, Angular</strong>, and <strong>AngularJS</strong>. Beyond my day job, I'm an independent <strong>Android developer</strong> crafting <strong>Flutter &amp; Kotlin</strong> apps, <strong>HyperOS custom ROMs</strong>, and system-level launcher mods.
@@ -156,7 +163,6 @@
           </button>
         </div>
 
-        <!-- Clean Identity Switcher Bento Bar -->
         <div class="identity-grid">
           <a href="#brac" class="identity-card primary-id">
             <span class="id-label">01 · Primary Role</span>
@@ -167,115 +173,194 @@
           <a href="#android" class="identity-card secondary-id">
             <span class="id-label">02 · Secondary Craft</span>
             <strong>Android, Custom ROM &amp; Mod Dev</strong>
-            <p>CMF-Health · HyperOS ROM · Outflow · MikroTik Manager</p>
+            <p>HyperOS ROM · CMF-Health · Outflow · MikroTik Manager</p>
             <span class="id-stack">Kotlin · Flutter · HyperOS · Magisk / KSU</span>
           </a>
         </div>
       </div>
 
-      <!-- Right: Ultra-clean Bento Snapshot Card -->
+      <!-- Right: 3D-Tilt Animated Border Profile Card -->
       <div class="hero-bento reveal">
-        <div class="snapshot-card">
-          <div class="snap-top">
-            <img src="https://avatars.githubusercontent.com/u/106543545?v=4" alt="Md Tanvir Ahmmad portrait" class="snap-avatar" />
-            <div>
-              <h2>Md Tanvir Ahmmad</h2>
-              <p>Software Engineer · @Tanvirahmmid</p>
+        <div class="border-anim-wrap">
+          <div class="snapshot-card tilt-card" id="heroTiltCard">
+            <div class="snap-top">
+              <div class="avatar-ring-wrap">
+                <img src="https://avatars.githubusercontent.com/u/106543545?v=4" alt="Md Tanvir Ahmmad portrait" class="snap-avatar" />
+                <span class="online-pip"></span>
+              </div>
+              <div>
+                <h2>Md Tanvir Ahmmad</h2>
+                <p>Software Engineer · @Tanvirahmmid</p>
+              </div>
+              <span class="role-badge">BRAC</span>
             </div>
-            <span class="role-badge">BRAC</span>
-          </div>
 
-          <div class="snap-metrics">
-            <div class="snap-metric">
-              <span class="val">4+</span>
-              <span class="lbl">BRAC Platforms</span>
+            <div class="snap-metrics">
+              <div class="snap-metric">
+                <span class="val counter" data-target="4" data-suffix="+">0</span>
+                <span class="lbl">BRAC Platforms</span>
+              </div>
+              <div class="snap-metric">
+                <span class="val counter" data-target="4" data-suffix="+">0</span>
+                <span class="lbl">Android / ROM Builds</span>
+              </div>
             </div>
-            <div class="snap-metric">
-              <span class="val">4+</span>
-              <span class="lbl">Android / ROM Builds</span>
-            </div>
-          </div>
 
-          <div class="snap-list">
-            <div class="snap-row">
-              <span class="snap-key">Core Stack</span>
-              <span class="snap-val">Java · Spring Boot · Angular</span>
+            <div class="snap-list">
+              <div class="snap-row">
+                <span class="snap-key">Core Stack</span>
+                <span class="snap-val">Java · Spring Boot · Angular</span>
+              </div>
+              <div class="snap-row">
+                <span class="snap-key">Legacy Web</span>
+                <span class="snap-val">AngularJS · Bootstrap · CSS</span>
+              </div>
+              <div class="snap-row">
+                <span class="snap-key">Mobile / ROM</span>
+                <span class="snap-val">Flutter · Kotlin · HyperOS</span>
+              </div>
+              <div class="snap-row">
+                <span class="snap-key">Location</span>
+                <span class="snap-val">Dhaka, Bangladesh</span>
+              </div>
             </div>
-            <div class="snap-row">
-              <span class="snap-key">Legacy Web</span>
-              <span class="snap-val">AngularJS · Bootstrap · CSS</span>
-            </div>
-            <div class="snap-row">
-              <span class="snap-key">Mobile / ROM</span>
-              <span class="snap-val">Flutter · Kotlin · HyperOS</span>
-            </div>
-            <div class="snap-row">
-              <span class="snap-key">Location</span>
-              <span class="snap-val">Dhaka, Bangladesh</span>
-            </div>
-          </div>
 
-          <div class="snap-footer">
-            <span class="pulse-mini"></span>
-            <span>Available for engineering discussions &amp; collaboration</span>
+            <div class="snap-footer">
+              <span class="pulse-mini"></span>
+              <span>Open for engineering discussions &amp; collaboration</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 / PRIMARY: BRAC IT ENTERPRISE WORK -->
+    <!-- Infinite Animated Tech Ticker -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRAC Education Programme (BEP)</span><span class="m-dot">◆</span>
+        <span>Knowledge Repository (One Source)</span><span class="m-dot">◆</span>
+        <span>BRAC MEAL</span><span class="m-dot">◆</span>
+        <span>BRAC CSAU</span><span class="m-dot">◆</span>
+        <span>Java &amp; Spring Boot</span><span class="m-dot">◆</span>
+        <span>Angular &amp; AngularJS</span><span class="m-dot">◆</span>
+        <span>Flutter &amp; Kotlin</span><span class="m-dot">◆</span>
+        <span>HyperOS Custom ROM</span><span class="m-dot">◆</span>
+        <span>Launcher Mod</span><span class="m-dot">◆</span>
+        <span>CMF-Health</span><span class="m-dot">◆</span>
+        <span>Outflow</span><span class="m-dot">◆</span>
+        <span>MikroTik Manager</span><span class="m-dot">◆</span>
+        <span>CSS &amp; Bootstrap</span><span class="m-dot">◆</span>
+        <!-- duplicate for seamless scroll -->
+        <span>BRAC Education Programme (BEP)</span><span class="m-dot">◆</span>
+        <span>Knowledge Repository (One Source)</span><span class="m-dot">◆</span>
+        <span>BRAC MEAL</span><span class="m-dot">◆</span>
+        <span>BRAC CSAU</span><span class="m-dot">◆</span>
+        <span>Java &amp; Spring Boot</span><span class="m-dot">◆</span>
+        <span>Angular &amp; AngularJS</span><span class="m-dot">◆</span>
+        <span>Flutter &amp; Kotlin</span><span class="m-dot">◆</span>
+        <span>HyperOS Custom ROM</span><span class="m-dot">◆</span>
+        <span>Launcher Mod</span><span class="m-dot">◆</span>
+        <span>CMF-Health</span><span class="m-dot">◆</span>
+        <span>Outflow</span><span class="m-dot">◆</span>
+        <span>MikroTik Manager</span><span class="m-dot">◆</span>
+        <span>CSS &amp; Bootstrap</span><span class="m-dot">◆</span>
+      </div>
+    </div>
+
+    <!-- 01 / PRIMARY: BRAC IT ENTERPRISE WORK (WITH RICH VISUAL PREVIEWS!) -->
     <section class="section container" id="brac">
       <div class="section-header reveal">
         <div>
           <span class="section-eyebrow magenta">01 / Primary Identity · BRAC IT</span>
           <h2>Enterprise Software at BRAC</h2>
-          <p>Engineering dependable, large-scale web platforms supporting nationwide operations, education programmes, and document workflows across Bangladesh.</p>
+          <p>Engineering dependable, large-scale web platforms supporting nationwide education programmes, institutional knowledge, impact evaluation, and compliance across Bangladesh.</p>
         </div>
       </div>
 
       <div class="brac-bento">
-        <!-- Feature Card: BRAC BEP -->
-        <article class="bento-item span-2 featured-brac reveal">
-          <div class="item-head">
-            <div class="tag-row">
-              <span class="chip chip-magenta">Flagship · Est. 1985</span>
-              <span class="chip chip-neutral">World's Largest Non-Formal Education System</span>
+        <!-- BEP Feature Card with Visual Dashboard Mockup -->
+        <article class="bento-item span-2 featured-brac spot-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="bep-split">
+            <div class="bep-copy">
+              <div class="item-head">
+                <div class="tag-row">
+                  <span class="chip chip-magenta">Flagship · Est. 1985</span>
+                  <span class="chip chip-neutral">World's Largest Non-Formal Education</span>
+                </div>
+              </div>
+              <h3>BRAC Education Programme (BEP)</h3>
+              <p>
+                <strong>BEP</strong> is BRAC's flagship education initiative serving marginalized children, girls, and rural communities across Bangladesh through community schools, ECD/Play Labs, pre-primary, and secondary support. I engineer the nationwide enterprise dashboards and operational modules powering BEP.
+              </p>
+              <div class="stack-tags">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>Angular</span>
+                <span>AngularJS</span>
+                <span>Bootstrap</span>
+                <span>CSS3</span>
+              </div>
+              <button type="button" class="inspect-btn" data-open="bep">Open full overview →</button>
             </div>
-            <button type="button" class="inspect-btn" data-open="bep">Overview →</button>
-          </div>
-          <h3>BRAC Education Programme (BEP)</h3>
-          <p>
-            <strong>BEP</strong> is BRAC's flagship education initiative — recognized globally as the largest secular, non-formal education system serving marginalized children, girls, and rural communities across Bangladesh through community schools, ECD/Play Labs, pre-primary, and secondary support. I engineer the nationwide enterprise dashboards and operational modules that power BEP's day-to-day visibility.
-          </p>
-          <div class="mini-ui-preview" aria-hidden="true">
-            <div class="ui-tile">
-              <span class="ui-k">Nationwide Dashboard</span>
-              <strong>Division, District &amp; Map Filters</strong>
-              <span class="ui-s">Quantitative &amp; Qualitative Indexes</span>
+
+            <!-- Privacy-safe Animated Dashboard Visual Preview -->
+            <div class="visual-frame" aria-hidden="true">
+              <div class="vf-bar">
+                <span class="vf-dots"><i></i><i></i><i></i></span>
+                <span class="vf-title">bep-dashboard · nationwide</span>
+                <span class="vf-live">LIVE</span>
+              </div>
+              <div class="bep-mock-body">
+                <div class="mock-kpis">
+                  <div class="mock-kpi">
+                    <span class="mk-lbl">Divisions</span>
+                    <span class="mk-val">8 Regions</span>
+                  </div>
+                  <div class="mock-kpi">
+                    <span class="mk-lbl">Filters</span>
+                    <span class="mk-val">District Map</span>
+                  </div>
+                  <div class="mock-kpi accent">
+                    <span class="mk-lbl">Modules</span>
+                    <span class="mk-val">Attendance · Health</span>
+                  </div>
+                </div>
+                <div class="mock-chart">
+                  <div class="bar-col"><span style="--h:58%"></span><em>N</em></div>
+                  <div class="bar-col"><span style="--h:82%"></span><em>NW</em></div>
+                  <div class="bar-col"><span style="--h:68%"></span><em>C</em></div>
+                  <div class="bar-col"><span style="--h:94%"></span><em>NE</em></div>
+                  <div class="bar-col"><span style="--h:76%"></span><em>E</em></div>
+                  <div class="bar-col"><span style="--h:62%"></span><em>SW</em></div>
+                  <div class="bar-col"><span style="--h:88%"></span><em>S</em></div>
+                  <div class="bar-col"><span style="--h:72%"></span><em>SE</em></div>
+                </div>
+                <div class="mock-pills">
+                  <span>● Quantitative Index</span>
+                  <span>● Qualitative Index</span>
+                  <span>● Audit Logs</span>
+                </div>
+              </div>
             </div>
-            <div class="ui-tile">
-              <span class="ui-k">Academic Operations</span>
-              <strong>Students, Teachers &amp; Attendance</strong>
-              <span class="ui-s">Assessments, Health &amp; Institutes</span>
-            </div>
-            <div class="ui-tile">
-              <span class="ui-k">Governance &amp; Setup</span>
-              <strong>User Roles, Setup &amp; Audit Logs</strong>
-              <span class="ui-s">Enterprise Admin &amp; Reporting</span>
-            </div>
-          </div>
-          <div class="stack-tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Angular</span>
-            <span>AngularJS</span>
-            <span>Bootstrap</span>
-            <span>CSS3</span>
           </div>
         </article>
 
-        <!-- BRAC Knowledge Repository (One Source) -->
-        <article class="bento-item reveal">
+        <!-- Knowledge Repository (One Source) with Mini Library Grid Preview -->
+        <article class="bento-item spot-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="visual-frame compact" aria-hidden="true">
+            <div class="vf-bar">
+              <span class="vf-dots"><i></i><i></i><i></i></span>
+              <span class="vf-title">one-source · repository</span>
+            </div>
+            <div class="repo-mock-grid">
+              <div class="doc-tile"><span class="doc-badge pdf">PDF</span><span class="doc-line"></span><span class="doc-line short"></span></div>
+              <div class="doc-tile"><span class="doc-badge csv">CSV</span><span class="doc-line"></span><span class="doc-line short"></span></div>
+              <div class="doc-tile"><span class="doc-badge doc">DOC</span><span class="doc-line"></span><span class="doc-line short"></span></div>
+              <div class="doc-tile"><span class="doc-badge pdf">RPT</span><span class="doc-line"></span><span class="doc-line short"></span></div>
+            </div>
+          </div>
           <div class="item-head">
             <div class="tag-row">
               <span class="chip chip-magenta">One Source</span>
@@ -285,56 +370,71 @@
           </div>
           <h3>BRAC Knowledge Repository (One Source)</h3>
           <p>
-            A centralized digital knowledge hub and single source of truth preserving BRAC's research reports, policy briefs, operational guidelines, and institutional documents — with smart search, filtering, uploads, downloads, and role-based access.
+            Centralized digital knowledge hub and single source of truth preserving BRAC's research reports, policy briefs, and operational documents — with search, filters, uploads, downloads, and role-based access.
           </p>
           <div class="stack-tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Angular</span>
-            <span>REST API</span>
-            <span>CSS3</span>
+            <span>Java</span><span>Spring Boot</span><span>Angular</span><span>REST API</span>
           </div>
         </article>
 
-        <!-- BRAC MEAL -->
-        <article class="bento-item reveal">
+        <!-- BRAC MEAL with Mini Trend Line Preview -->
+        <article class="bento-item spot-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="visual-frame compact" aria-hidden="true">
+            <div class="vf-bar">
+              <span class="vf-dots"><i></i><i></i><i></i></span>
+              <span class="vf-title">meal · impact analytics</span>
+            </div>
+            <div class="meal-mock">
+              <svg viewBox="0 0 280 76" class="spark-svg" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="mealGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path class="spark-area" d="M0,58 L42,48 L84,52 L126,34 L168,38 L210,20 L252,24 L280,10 L280,76 L0,76 Z" fill="url(#mealGrad)"/>
+                <path class="spark-line" d="M0,58 L42,48 L84,52 L126,34 L168,38 L210,20 L252,24 L280,10" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="210" cy="20" r="3.5" fill="#ec008c"/>
+                <circle cx="280" cy="10" r="4" fill="#38bdf8"/>
+              </svg>
+              <div class="meal-legend">
+                <span>M · Monitor</span><span>E · Evaluate</span><span>A · Account</span><span>L · Learn</span>
+              </div>
+            </div>
+          </div>
           <div class="item-head">
             <div class="tag-row">
               <span class="chip chip-blue">Impact Framework</span>
-              <span class="chip chip-neutral">Monitoring &amp; Eval</span>
+              <span class="chip chip-neutral">M · E · A · L</span>
             </div>
             <button type="button" class="inspect-btn" data-open="meal">Overview →</button>
           </div>
           <h3>BRAC MEAL</h3>
           <p>
-            <strong>Monitoring, Evaluation, Accountability, and Learning</strong> — an integrated platform tracking field-level project indicators, evaluating long-term community impact, upholding safeguarding accountability, and turning evidence into adaptive learning.
+            <strong>Monitoring, Evaluation, Accountability, and Learning</strong> — tracking field indicators, evaluating real-world impact, upholding safeguarding accountability, and turning evidence into adaptive learning.
           </p>
           <div class="stack-tags">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Angular</span>
-            <span>SQL</span>
-            <span>Reporting</span>
+            <span>Java</span><span>Spring Boot</span><span>Angular</span><span>SQL</span>
           </div>
         </article>
 
         <!-- BRAC CSAU -->
-        <article class="bento-item span-2 compact-row reveal">
+        <article class="bento-item span-2 compact-row spot-card reveal">
+          <div class="card-spotlight"></div>
           <div class="compact-copy">
             <div class="tag-row">
-              <span class="chip chip-neutral">Compliance &amp; Assurance</span>
+              <span class="chip chip-neutral">Compliance &amp; Service Assurance</span>
+              <span class="chip chip-green">● Operational</span>
             </div>
             <h3>BRAC CSAU — Compliance &amp; Service Assurance Unit</h3>
             <p>
-              Enterprise systems supporting BRAC's internal unit for compliance monitoring, service quality standards, and operational assurance. I contribute full-stack development, enhancements, and production maintenance across modern Angular and legacy AngularJS modules.
+              Enterprise systems supporting BRAC's internal unit for compliance monitoring, service quality standards, and operational assurance. Full-stack development, enhancements, and maintenance across modern Angular and legacy AngularJS modules.
             </p>
           </div>
           <div class="compact-right">
             <div class="stack-tags">
-              <span>Java</span>
-              <span>Spring Boot</span>
-              <span>AngularJS</span>
-              <span>Bootstrap</span>
+              <span>Java</span><span>Spring Boot</span><span>AngularJS</span><span>Bootstrap</span>
             </div>
             <button type="button" class="inspect-btn" data-open="csau">Overview →</button>
           </div>
@@ -342,83 +442,104 @@
       </div>
     </section>
 
-    <!-- 02 / SECONDARY: ANDROID DEVELOPER, CUSTOM ROMS & MODS -->
+    <!-- 02 / SECONDARY: ANDROID, CUSTOM ROMS & MODS (WITH DEVICE VISUALS!) -->
     <section class="section container" id="android">
       <div class="section-header reveal">
         <div>
           <span class="section-eyebrow blue">02 / Secondary Identity · Android &amp; Custom ROMs</span>
           <h2>Android Apps, Custom ROMs &amp; Mods</h2>
-          <p>Independent Android development focused on wearable companion apps, HyperOS system customization, launcher mods, and practical network utilities.</p>
+          <p>Independent Android development focused on wearable companion apps, HyperOS custom ROMs, system launcher mods, and practical network utilities.</p>
         </div>
       </div>
 
       <div class="android-grid">
         <!-- HyperOS Custom ROM & Launcher Mod -->
-        <article class="android-card accent-orange reveal">
+        <article class="android-card accent-orange spot-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="visual-frame compact android-vis" aria-hidden="true">
+            <div class="phone-preview">
+              <div class="phone-notch"></div>
+              <div class="phone-grid">
+                <i class="p-ico o"></i><i class="p-ico b"></i><i class="p-ico m"></i><i class="p-ico g"></i>
+              </div>
+              <div class="phone-dock"><span>HyperOS 4 · Monet</span></div>
+            </div>
+            <div class="rom-specs">
+              <div><small>BASE</small><strong>Android 15 / 16</strong></div>
+              <div><small>ROOT</small><strong>Magisk · KSU · APatch</strong></div>
+              <div><small>MOTION</small><strong>libgui.so Springs</strong></div>
+            </div>
+          </div>
           <div class="item-head">
             <div class="tag-row">
               <span class="chip chip-orange">Custom ROM &amp; Mod</span>
-              <span class="chip chip-neutral">Android 15 / 16</span>
+              <span class="chip chip-neutral">Open Source</span>
             </div>
-            <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Luncher-Mod-OS4 GitHub">GitHub ↗</a>
+            <a href="https://github.com/Tanvirahmmid/Luncher-Mod-OS4" target="_blank" rel="noopener noreferrer" class="ext-link">GitHub ↗</a>
           </div>
           <h3>HyperOS Custom ROM &amp; Launcher Mod</h3>
           <p>
-            Custom HyperOS ROM builds paired with <strong>Luncher-Mod-OS4</strong> — a modernized Rust/Flutter system launcher mod for Magisk, KernelSU, and APatch featuring a redesigned Material You / Monet settings app, native <code>libgui.so</code> spring animations, and icon shape masking.
+            Custom HyperOS ROM builds paired with <strong>Luncher-Mod-OS4</strong> — a modernized Rust/Flutter system launcher mod featuring Material You / Monet settings, native <code>libgui.so</code> spring animations, and icon shape masking.
           </p>
           <div class="stack-tags">
-            <span>HyperOS 4</span>
-            <span>Custom ROM</span>
-            <span>Magisk / KernelSU</span>
-            <span>Flutter / Rust</span>
-            <span>Shell</span>
+            <span>HyperOS 4</span><span>Custom ROM</span><span>Flutter / Rust</span><span>Shell</span>
           </div>
         </article>
 
-        <!-- CMF-Health -->
-        <article class="android-card accent-blue reveal">
+        <!-- CMF-Health with Animated Watch Visual -->
+        <article class="android-card accent-blue spot-card reveal">
+          <div class="card-spotlight"></div>
+          <div class="visual-frame compact android-vis" aria-hidden="true">
+            <div class="watch-preview">
+              <div class="watch-ring">
+                <span class="w-time">10:09</span>
+                <span class="w-hr">♥ 74 BPM</span>
+              </div>
+            </div>
+            <div class="rom-specs">
+              <div><small>PRIVACY</small><strong>100% Local · 0 Telemetry</strong></div>
+              <div><small>LIBRARY</small><strong>900+ Watch Faces</strong></div>
+              <div><small>AI + GPS</small><strong>Gemini AI · 3D GNSS</strong></div>
+            </div>
+          </div>
           <div class="item-head">
             <div class="tag-row">
               <span class="chip chip-blue">Live Showcase</span>
-              <span class="chip chip-neutral">100% Local</span>
+              <span class="chip chip-neutral">Watch Pro 2</span>
             </div>
             <a href="https://tanvirahmmid.github.io/CMF-Health/" target="_blank" rel="noopener noreferrer" class="ext-link">Live ↗</a>
           </div>
           <h3>CMF-Health (Watch Pro 2 App)</h3>
           <p>
-            Privacy-first Android companion app for CMF Watch Pro 2 with zero telemetry. Tracks 24/7 heart rate, SpO2, sleep, workouts, <strong>3D GPS routes</strong>, <strong>900+ watch faces</strong>, and integrated <strong>Gemini AI health coaching</strong>.
+            Privacy-first Android companion app for CMF Watch Pro 2. Tracks 24/7 heart rate, SpO2, sleep, workouts, <strong>3D GPS routes</strong>, <strong>900+ watch faces</strong>, and integrated <strong>Gemini AI health coaching</strong>.
           </p>
           <div class="card-bottom-row">
             <div class="stack-tags">
-              <span>Android</span>
-              <span>Kotlin</span>
-              <span>BLE Wearable</span>
-              <span>Gemini AI</span>
+              <span>Kotlin</span><span>Android</span><span>BLE</span><span>Gemini AI</span>
             </div>
             <a href="https://github.com/Tanvirahmmid/CMF-Health" target="_blank" rel="noopener noreferrer" class="subtle-link">Source →</a>
           </div>
         </article>
 
         <!-- Outflow -->
-        <article class="android-card reveal">
+        <article class="android-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <div class="item-head">
             <span class="chip chip-neutral">Android App</span>
             <button type="button" class="inspect-btn" data-open="outflow">Details →</button>
           </div>
           <h3>Outflow</h3>
           <p>
-            Modern Android application built with clean Material design, smooth navigation, and responsive on-device performance for everyday utility.
+            Modern Android application built with clean Material design, smooth transitions, and responsive on-device performance for everyday utility.
           </p>
           <div class="stack-tags">
-            <span>Flutter</span>
-            <span>Kotlin</span>
-            <span>Android</span>
-            <span>Material UI</span>
+            <span>Flutter</span><span>Kotlin</span><span>Android</span><span>Material UI</span>
           </div>
         </article>
 
         <!-- MikroTik Manager -->
-        <article class="android-card reveal">
+        <article class="android-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <div class="item-head">
             <span class="chip chip-neutral">Networking App</span>
             <button type="button" class="inspect-btn" data-open="mikrotik">Details →</button>
@@ -428,16 +549,13 @@
             Android administration app for MikroTik routers — designed to monitor network status, track connections, and handle RouterOS tasks smoothly from mobile.
           </p>
           <div class="stack-tags">
-            <span>Android</span>
-            <span>Kotlin / Flutter</span>
-            <span>MikroTik</span>
-            <span>RouterOS</span>
+            <span>Android</span><span>Kotlin / Flutter</span><span>MikroTik</span><span>RouterOS</span>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 03 / EXACT TECH STACK -->
+    <!-- 03 / TECH STACK -->
     <section class="section container" id="stack">
       <div class="section-header reveal">
         <div>
@@ -448,58 +566,43 @@
       </div>
 
       <div class="stack-grid">
-        <div class="stack-card reveal">
+        <div class="stack-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <span class="stack-cat">Primary Backend</span>
           <h3>Java &amp; Spring Boot</h3>
           <p>Core enterprise services, REST APIs, database modeling, and maintainable server architecture.</p>
           <div class="skill-pills primary">
-            <span>Java</span>
-            <span>Spring Boot</span>
-            <span>Spring Data JPA</span>
-            <span>REST APIs</span>
-            <span>PostgreSQL</span>
-            <span>SQL</span>
+            <span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>REST APIs</span><span>PostgreSQL</span><span>SQL</span>
           </div>
         </div>
 
-        <div class="stack-card reveal">
+        <div class="stack-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <span class="stack-cat">Primary Frontend</span>
           <h3>Angular &amp; Modern Web</h3>
           <p>Structured, scalable single-page applications and clean responsive UIs for enterprise users.</p>
           <div class="skill-pills primary">
-            <span>Angular</span>
-            <span>TypeScript</span>
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>Bootstrap</span>
-            <span>JavaScript</span>
+            <span>Angular</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>JavaScript</span>
           </div>
         </div>
 
-        <div class="stack-card reveal">
+        <div class="stack-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <span class="stack-cat">Legacy Enterprise</span>
           <h3>AngularJS Maintenance</h3>
           <p>Hands-on maintenance, feature delivery, and UI updates for established legacy web platforms.</p>
           <div class="skill-pills">
-            <span>AngularJS</span>
-            <span>Bootstrap</span>
-            <span>CSS</span>
-            <span>jQuery / AJAX</span>
-            <span>Legacy Migration</span>
+            <span>AngularJS</span><span>Bootstrap</span><span>CSS</span><span>jQuery / AJAX</span><span>Legacy Migration</span>
           </div>
         </div>
 
-        <div class="stack-card reveal">
+        <div class="stack-card spot-card reveal">
+          <div class="card-spotlight"></div>
           <span class="stack-cat">Android &amp; Systems</span>
           <h3>Flutter, Kotlin &amp; ROMs</h3>
           <p>Mobile apps, wearable integrations, HyperOS custom ROMs, and root launcher modifications.</p>
           <div class="skill-pills android">
-            <span>Flutter</span>
-            <span>Kotlin</span>
-            <span>HyperOS ROM</span>
-            <span>Magisk / KernelSU</span>
-            <span>APatch</span>
-            <span>Material You</span>
+            <span>Flutter</span><span>Kotlin</span><span>HyperOS ROM</span><span>Magisk / KernelSU</span><span>APatch</span><span>Material You</span>
           </div>
         </div>
       </div>
@@ -509,7 +612,7 @@
     <section class="section container" id="contact">
       <div class="contact-card reveal">
         <span class="section-eyebrow magenta">04 / Contact</span>
-        <h2>Let's work together.</h2>
+        <h2>Let's work <span class="accent-gradient">together.</span></h2>
         <p>Open to connecting on enterprise software engineering, Java / Spring Boot / Angular systems, Android apps, or HyperOS customization.</p>
         <div class="contact-actions">
           <button type="button" class="btn btn-primary" id="ctaCopyEmail">
@@ -526,9 +629,7 @@
 
   <footer class="footer container">
     <span>© 2026 Md Tanvir Ahmmad · Software Engineer at BRAC IT · Dhaka, Bangladesh</span>
-    <div class="footer-right">
-      <a href="#top">Back to top ↑</a>
-    </div>
+    <a href="#top" class="back-top">Back to top ↑</a>
   </footer>
 
   <!-- Detail Modal -->
