@@ -272,6 +272,7 @@
     { label: "MikroTik Manager", meta: "Modal", run: () => openDetail("mikrotik") },
     { label: "CMF-Health Live Showcase", meta: "External", run: () => window.open("https://tanvirahmmid.github.io/CMF-Health/", "_blank") },
     { label: "Luncher-Mod-OS4 GitHub", meta: "External", run: () => window.open("https://github.com/Tanvirahmmid/Luncher-Mod-OS4", "_blank") },
+    { label: "Download CV (PDF)", meta: "cv.pdf", run: () => { const a = document.createElement("a"); a.href = "cv.pdf"; a.download = "Md-Tanvir-Ahmmad-CV.pdf"; a.click(); } },
     { label: "Copy Email", meta: EMAIL, run: copyEmail },
     { label: "Toggle Dark / Light Theme", meta: "UI", run: toggleTheme },
   ];
