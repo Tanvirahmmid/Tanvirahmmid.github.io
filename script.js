@@ -100,13 +100,13 @@
       tech: ["Java", "Spring Boot", "AngularJS", "Bootstrap", "CSS"],
     },
     outflow: {
-      tag: "Android Lab · ELECTRO",
+      tag: "Android App · Mobile",
       title: "Outflow",
       body: "Independent Android application designed with clean Material UI, smooth transitions, and fast everyday performance.",
       bullets: [
         "Crafted with Flutter & Kotlin for responsive mobile ergonomics",
         "Minimal, modern interface focused on speed and clarity",
-        "Built and maintained independently by ELECTRO",
+        "Built and maintained independently",
       ],
       tech: ["Flutter", "Kotlin", "Android", "Material UI"],
     },
